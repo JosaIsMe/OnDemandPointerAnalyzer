@@ -1,0 +1,660 @@
+file,function,status,detail
+Analysis/BasicAA/128-bit-ptr.ll,test0,unsupported,Only integer and default-address-space pointer arguments are supported
+Analysis/BasicAA/128-bit-ptr.ll,test1,unsupported,Only integer and default-address-space pointer arguments are supported
+Analysis/BasicAA/128-bit-ptr.ll,test2,unsupported,Only integer and default-address-space pointer arguments are supported
+Analysis/BasicAA/2003-02-26-AccessSizeTest.ll,test,unsupported,b0.4: only inbounds getelementptr is supported
+Analysis/BasicAA/2003-03-04-GEPCrash.ll,test,unsupported,b0.1: only inbounds getelementptr is supported
+Analysis/BasicAA/2003-04-22-GEPProblem.ll,test,unsupported,b0.1: only inbounds getelementptr is supported
+Analysis/BasicAA/2003-04-25-GEPCrash.ll,test,unsupported,b0.1: only inbounds getelementptr is supported
+Analysis/BasicAA/2003-05-21-GEP-Problem.ll,table_reindex,unsupported,b1.1: only inbounds getelementptr is supported
+Analysis/BasicAA/2003-06-01-AliasCrash.ll,MTConcat,unsupported,b0.1: only inbounds getelementptr is supported
+Analysis/BasicAA/2003-07-03-BasicAACrash.ll,BMT_CommitPartDrawObj,unsupported,b0.1: only inbounds getelementptr is supported
+Analysis/BasicAA/2003-09-19-LocalArgument.ll,test,supported,
+Analysis/BasicAA/2003-11-04-SimpleCases.ll,test,unsupported,b0.1: only inbounds getelementptr is supported
+Analysis/BasicAA/2003-12-11-ConstExprGEP.ll,test,unsupported,Unsupported pointer operand: @G = external global %T.1
+Analysis/BasicAA/2004-07-28-MustAliasbug.ll,test,unsupported,b0.1: only inbounds getelementptr is supported
+Analysis/BasicAA/2006-03-03-BadArraySubscript.ll,test,unsupported,b1.2: only inbounds getelementptr is supported
+Analysis/BasicAA/2006-11-03-BasicAAVectorCrash.ll,glgRunProcessor,unsupported,b5.1: only inbounds getelementptr is supported
+Analysis/BasicAA/2007-01-13-BasePointerBadNoAlias.ll,test,unsupported,b0.1: only inbounds getelementptr is supported
+Analysis/BasicAA/2007-08-01-NoAliasAndCalls.ll,foo,unsupported,b0.1: unsupported opcode call
+Analysis/BasicAA/2007-08-01-NoAliasAndGEP.ll,foo,unsupported,b0.1: only inbounds getelementptr is supported
+Analysis/BasicAA/2007-08-05-GetOverloadedModRef.ll,test,unsupported,b0.3: unsupported opcode call
+Analysis/BasicAA/2007-10-24-ArgumentsGlobals.ll,_Z3fooP1A,unsupported,Unsupported pointer operand: @a = global %struct.B zeroinitializer
+Analysis/BasicAA/2007-11-05-SizeCrash.ll,uhci_suspend,unsupported,b0.1: only inbounds getelementptr is supported
+Analysis/BasicAA/2007-12-08-OutOfBoundsCrash.ll,ehci_pci_setup,unsupported,b0.1: only inbounds getelementptr is supported
+Analysis/BasicAA/2008-04-15-Byval.ll,foo,unsupported,b0.1: only inbounds getelementptr is supported
+Analysis/BasicAA/2008-06-02-GEPTailCrash.ll,test291,unsupported,"Unsupported pointer operand: ptr getelementptr ([5 x %struct.S291], ptr @a291, i32 0, i32 2, i32 1)"
+Analysis/BasicAA/2008-11-23-NoaliasRet.ll,foo,unsupported,b0.1: unsupported opcode call
+Analysis/BasicAA/2009-03-04-GEPNoalias.ll,test,unsupported,b0.1: unsupported opcode call
+Analysis/BasicAA/2009-10-13-AtomicModRef.ll,foo,unsupported,b0.1: only inbounds getelementptr is supported
+Analysis/BasicAA/2009-10-13-GEP-BaseNoAlias.ll,foo,unsupported,Unsupported pointer operand: @Y = common global i32 0
+Analysis/BasicAA/2010-09-15-GEP-SignedArithmetic.ll,test,unsupported,b0.3: only inbounds getelementptr is supported
+Analysis/BasicAA/2014-03-18-Maxlookup-reached.ll,main,supported,
+Analysis/BasicAA/aligned-overread.ll,main,unsupported,"Unsupported pointer operand: ptr getelementptr inbounds ({ i8, i8, i8, i8, i8 }, ptr @a, i64 0, i32 4)"
+Analysis/BasicAA/args-rets-allocas-loads.ll,caller_a,unsupported,b0.5: unsupported opcode call
+Analysis/BasicAA/assume-index-positive.ll,test1,unsupported,b0.2: unsupported opcode call
+Analysis/BasicAA/assume-index-positive.ll,test2,unsupported,b0.2: unsupported result type <6 x double>
+Analysis/BasicAA/assume-index-positive.ll,test3,unsupported,b0.2: unsupported opcode call
+Analysis/BasicAA/assume-index-positive.ll,test4,unsupported,b0.2: unsupported opcode call
+Analysis/BasicAA/assume-index-positive.ll,symmetry,unsupported,b0.2: unsupported opcode call
+Analysis/BasicAA/assume-index-positive.ll,shl_of_non_negative,unsupported,b0.2: unsupported opcode call
+Analysis/BasicAA/assume-index-positive.ll,shl_nsw_of_non_negative,unsupported,b0.2: unsupported opcode call
+Analysis/BasicAA/assume-index-positive.ll,test5,unsupported,b0.2: unsupported opcode call
+Analysis/BasicAA/assume-index-positive.ll,test6,unsupported,b0.2: unsupported opcode call
+Analysis/BasicAA/assume-index-positive.ll,test7,unsupported,b0.2: unsupported opcode call
+Analysis/BasicAA/assume.ll,test1,unsupported,b0.1: unsupported opcode call
+Analysis/BasicAA/assume.ll,test2,unsupported,b0.1: unsupported opcode call
+Analysis/BasicAA/atomic-memory-intrinsics.ll,test_memset_element_unordered_atomic_const_size,unsupported,b0.2: unsupported opcode call
+Analysis/BasicAA/atomic-memory-intrinsics.ll,test_memset_element_unordered_atomic_variable_size,unsupported,b0.2: unsupported opcode call
+Analysis/BasicAA/atomic-memory-intrinsics.ll,test_memcpy_element_unordered_atomic_const_size,unsupported,b0.3: only inbounds getelementptr is supported
+Analysis/BasicAA/atomic-memory-intrinsics.ll,test_memcpy_element_unordered_atomic_variable_size,unsupported,b0.3: only inbounds getelementptr is supported
+Analysis/BasicAA/atomic-memory-intrinsics.ll,test_memmove_element_unordered_atomic_const_size,unsupported,b0.3: only inbounds getelementptr is supported
+Analysis/BasicAA/atomic-memory-intrinsics.ll,test_memmove_element_unordered_atomic_variable_size,unsupported,b0.3: only inbounds getelementptr is supported
+Analysis/BasicAA/bug.23540.ll,f,unsupported,b0.1: unsupported operand: i32 undef
+Analysis/BasicAA/bug.23626.ll,compute1,supported,
+Analysis/BasicAA/bug.23626.ll,compute2,supported,
+Analysis/BasicAA/byval.ll,foo,unsupported,b0.1: unsupported opcode call
+Analysis/BasicAA/call-attrs.ll,test,unsupported,b0.2: unsupported opcode call
+Analysis/BasicAA/call-escape-source.ll,test,unsupported,b0.2: unsupported opcode call
+Analysis/BasicAA/cas.ll,main,unsupported,Unsupported pointer operand: @flag0 = internal global i32 0
+Analysis/BasicAA/constant-memory.ll,basic,unsupported,b0.1: unsupported opcode call
+Analysis/BasicAA/constant-memory.ll,recphi,unsupported,Unsupported pointer operand: @c = constant [8 x i32] zeroinitializer
+Analysis/BasicAA/constant-memory.ll,readonly_noalias,unsupported,b0.1: unsupported opcode call
+Analysis/BasicAA/constant-memory.ll,readnone_noalias,unsupported,b0.1: unsupported opcode call
+Analysis/BasicAA/constant-memory.ll,writeonly_noalias,unsupported,b0.1: unsupported opcode call
+Analysis/BasicAA/constant-memory.ll,just_readonly,unsupported,b0.1: unsupported opcode call
+Analysis/BasicAA/constant-memory.ll,just_readnone,unsupported,b0.1: unsupported opcode call
+Analysis/BasicAA/constant-memory.ll,just_writeonly,unsupported,b0.1: unsupported opcode call
+Analysis/BasicAA/constant-over-index.ll,foo,unsupported,b0.1: only inbounds getelementptr is supported
+Analysis/BasicAA/cs-cs-arm.ll,test1,unsupported,Only integer and default-address-space pointer arguments are supported
+Analysis/BasicAA/cs-cs.ll,test2,unsupported,b0.3: unsupported opcode call
+Analysis/BasicAA/cs-cs.ll,test2_atomic,unsupported,b0.3: unsupported opcode call
+Analysis/BasicAA/cs-cs.ll,test2a,unsupported,b0.3: unsupported opcode call
+Analysis/BasicAA/cs-cs.ll,test2b,unsupported,b0.3: unsupported opcode call
+Analysis/BasicAA/cs-cs.ll,test2c,unsupported,b0.3: unsupported opcode call
+Analysis/BasicAA/cs-cs.ll,test2d,unsupported,b0.3: unsupported opcode call
+Analysis/BasicAA/cs-cs.ll,test2e,unsupported,b0.3: unsupported opcode call
+Analysis/BasicAA/cs-cs.ll,test3,unsupported,b0.3: unsupported opcode call
+Analysis/BasicAA/cs-cs.ll,test3a,unsupported,b0.3: unsupported opcode call
+Analysis/BasicAA/cs-cs.ll,test4,unsupported,b0.3: unsupported opcode call
+Analysis/BasicAA/cs-cs.ll,test5,unsupported,b0.4: unsupported opcode call
+Analysis/BasicAA/cs-cs.ll,test5a,unsupported,b0.4: unsupported opcode call
+Analysis/BasicAA/cs-cs.ll,test6,unsupported,b0.2: unsupported opcode call
+Analysis/BasicAA/cs-cs.ll,test7,unsupported,b0.2: unsupported opcode call
+Analysis/BasicAA/cs-cs.ll,test8,unsupported,b0.1: only inbounds getelementptr is supported
+Analysis/BasicAA/cs-cs.ll,test8a,unsupported,b0.3: unsupported opcode call
+Analysis/BasicAA/cs-cs.ll,test8b,unsupported,b0.3: unsupported opcode call
+Analysis/BasicAA/cs-cs.ll,test9,unsupported,b0.1: only inbounds getelementptr is supported
+Analysis/BasicAA/cs-cs.ll,test10,unsupported,b0.1: only inbounds getelementptr is supported
+Analysis/BasicAA/dag.ll,foo,supported,
+Analysis/BasicAA/deoptimize.ll,test1,unsupported,b0.2: unsupported opcode call
+Analysis/BasicAA/deoptimize.ll,test_memcpy_with_deopt,unsupported,Unsupported pointer operand: @G1 = external global i32
+Analysis/BasicAA/deoptimize.ll,test_memmove_with_deopt,unsupported,Unsupported pointer operand: @G1 = external global i32
+Analysis/BasicAA/dereferenceable.ll,global_and_deref_arg_1,unsupported,"Unsupported pointer operand: @G = global i32 0, align 4"
+Analysis/BasicAA/dereferenceable.ll,global_and_deref_arg_2,unsupported,"Unsupported pointer operand: @G = global i32 0, align 4"
+Analysis/BasicAA/dereferenceable.ll,byval_and_deref_arg_1,supported,
+Analysis/BasicAA/dereferenceable.ll,byval_and_deref_arg_2,supported,
+Analysis/BasicAA/dereferenceable.ll,local_and_deref_ret_1,unsupported,b0.2: unsupported opcode call
+Analysis/BasicAA/dereferenceable.ll,local_and_deref_ret_2,unsupported,b0.2: unsupported opcode call
+Analysis/BasicAA/dereferenceable.ll,global_and_deref_arg_non_deref_1,unsupported,"Unsupported pointer operand: @G = global i32 0, align 4"
+Analysis/BasicAA/dereferenceable.ll,global_and_deref_arg_non_deref_2,unsupported,"Unsupported pointer operand: @G = global i32 0, align 4"
+Analysis/BasicAA/dereferenceable.ll,byval_and_deref_arg_non_deref_1,supported,
+Analysis/BasicAA/dereferenceable.ll,byval_and_deref_arg_non_deref_2,supported,
+Analysis/BasicAA/dereferenceable.ll,local_and_deref_ret_non_deref_1,unsupported,b0.2: unsupported opcode call
+Analysis/BasicAA/dereferenceable.ll,local_and_deref_ret_non_deref_2,unsupported,b0.2: unsupported opcode call
+Analysis/BasicAA/empty.ll,foo,unsupported,b0.1: unsupported operand: {} zeroinitializer
+Analysis/BasicAA/fallback-mayalias.ll,fallback_mayalias,unsupported,b0.2: unsupported opcode call
+Analysis/BasicAA/featuretest.ll,different_array_test,unsupported,b0.3: unsupported opcode call
+Analysis/BasicAA/featuretest.ll,constant_array_index_test,unsupported,b0.2: unsupported opcode call
+Analysis/BasicAA/featuretest.ll,gep_distance_test,unsupported,b0.2: only inbounds getelementptr is supported
+Analysis/BasicAA/featuretest.ll,gep_distance_test2,unsupported,b0.1: only inbounds getelementptr is supported
+Analysis/BasicAA/featuretest.ll,gep_distance_test3,unsupported,b0.2: only inbounds getelementptr is supported
+Analysis/BasicAA/featuretest.ll,constexpr_test,unsupported,b0.2: unsupported opcode call
+Analysis/BasicAA/featuretest.ll,zext_sext_confusion,unsupported,b0.2: only inbounds getelementptr is supported
+Analysis/BasicAA/full-store-partial-alias.ll,signbit,unsupported,Only integer and default-address-space pointer arguments are supported
+Analysis/BasicAA/gcsetest.ll,test,unsupported,Unsupported pointer operand: @A = global i32 7
+Analysis/BasicAA/gcsetest.ll,test2,unsupported,Unsupported pointer operand: @A = global i32 7
+Analysis/BasicAA/gcsetest.ll,test3,unsupported,b0.3: unsupported opcode call
+Analysis/BasicAA/gep-alias.ll,test1,unsupported,b0.1: only inbounds getelementptr is supported
+Analysis/BasicAA/gep-alias.ll,test2,unsupported,b0.1: only inbounds getelementptr is supported
+Analysis/BasicAA/gep-alias.ll,test3,unsupported,b0.1: only inbounds getelementptr is supported
+Analysis/BasicAA/gep-alias.ll,test4,supported,
+Analysis/BasicAA/gep-alias.ll,test5,unsupported,b0.1: only inbounds getelementptr is supported
+Analysis/BasicAA/gep-alias.ll,test5_as1_smaller_size,unsupported,Only integer and default-address-space pointer arguments are supported
+Analysis/BasicAA/gep-alias.ll,test5_as1_same_size,unsupported,Only integer and default-address-space pointer arguments are supported
+Analysis/BasicAA/gep-alias.ll,test6,unsupported,b0.2: only inbounds getelementptr is supported
+Analysis/BasicAA/gep-alias.ll,test6_higheror,unsupported,b0.2: only inbounds getelementptr is supported
+Analysis/BasicAA/gep-alias.ll,test7,unsupported,b0.1: only inbounds getelementptr is supported
+Analysis/BasicAA/gep-alias.ll,test8,unsupported,b0.2: only inbounds getelementptr is supported
+Analysis/BasicAA/gep-alias.ll,test9,unsupported,b0.3: only inbounds getelementptr is supported
+Analysis/BasicAA/gep-alias.ll,test10,unsupported,b0.3: only inbounds getelementptr is supported
+Analysis/BasicAA/gep-alias.ll,test11,unsupported,b0.3: only inbounds getelementptr is supported
+Analysis/BasicAA/gep-alias.ll,test12,unsupported,b0.1: only inbounds getelementptr is supported
+Analysis/BasicAA/gep-alias.ll,test13,unsupported,"Unsupported pointer operand: @P = internal global i32 715827882, align 4"
+Analysis/BasicAA/gep-and-alias-64.ll,foo,unsupported,b0.2: unsupported opcode call
+Analysis/BasicAA/gep-and-alias.ll,foo,unsupported,b0.2: unsupported opcode call
+Analysis/BasicAA/gep-decomposition-limit.ll,test,unsupported,b0.1: only inbounds getelementptr is supported
+Analysis/BasicAA/gep-implicit-trunc-32-bit-pointers.ll,mustalias_overflow_in_32_bit_constants,unsupported,b0.2: only inbounds getelementptr is supported
+Analysis/BasicAA/gep-implicit-trunc-32-bit-pointers.ll,mustalias_overflow_in_32_with_var_index,unsupported,b0.1: unsupported result type [1 x i8]
+Analysis/BasicAA/gep-implicit-trunc-32-bit-pointers.ll,noalias_overflow_in_32_bit_constants,unsupported,b0.2: only inbounds getelementptr is supported
+Analysis/BasicAA/gep-implicit-trunc-32-bit-pointers.ll,mustalias_overflow_in_32_bit_add_mul_gep,unsupported,b0.3: unsupported opcode call
+Analysis/BasicAA/gep-implicit-trunc-32-bit-pointers.ll,mayalias_overflow_in_32_bit_non_zero,unsupported,b0.3: unsupported opcode call
+Analysis/BasicAA/gep-implicit-trunc-32-bit-pointers.ll,mayalias_overflow_in_32_bit_positive,unsupported,b0.3: unsupported opcode call
+Analysis/BasicAA/gep-modulo.ll,may_overflow_mul_add_i8,unsupported,b0.1: unsupported result type [16 x i8]
+Analysis/BasicAA/gep-modulo.ll,nuw_nsw_mul_add_i8,unsupported,b0.1: unsupported result type [16 x i8]
+Analysis/BasicAA/gep-modulo.ll,may_overflow_mul_sub_i8,unsupported,b0.1: unsupported result type [16 x i8]
+Analysis/BasicAA/gep-modulo.ll,nuw_nsw_mul_sub_i8,unsupported,b0.1: unsupported result type [16 x i8]
+Analysis/BasicAA/gep-modulo.ll,may_overflow_mul_sub_i64,unsupported,b0.1: unsupported result type [16 x i8]
+Analysis/BasicAA/gep-modulo.ll,nuw_nsw_mul_sub_i64,unsupported,b0.1: unsupported result type [16 x i8]
+Analysis/BasicAA/gep-modulo.ll,only_nsw_mul_sub_i64,unsupported,b0.1: unsupported result type [16 x i8]
+Analysis/BasicAA/gep-modulo.ll,only_nuw_mul_sub_i64,unsupported,b0.1: unsupported result type [16 x i8]
+Analysis/BasicAA/gep-modulo.ll,may_overflow_mul_pow2_sub_i64,unsupported,b0.1: unsupported result type [16 x i8]
+Analysis/BasicAA/gep-modulo.ll,mul_pow2_sub_nsw_nuw_i64,unsupported,b0.1: unsupported result type [16 x i8]
+Analysis/BasicAA/gep-modulo.ll,may_overflow_shl_sub_i64,unsupported,b0.1: unsupported result type [16 x i8]
+Analysis/BasicAA/gep-modulo.ll,shl_sub_nsw_nuw_i64,unsupported,b0.1: unsupported result type [16 x i8]
+Analysis/BasicAA/gep-modulo.ll,may_overflow_i32_sext,unsupported,b0.1: unsupported result type [16 x i8]
+Analysis/BasicAA/gep-modulo.ll,nuw_nsw_i32_sext,unsupported,b0.1: unsupported result type [16 x i8]
+Analysis/BasicAA/gep-modulo.ll,may_overflow_i32_zext,unsupported,b0.1: unsupported result type [16 x i8]
+Analysis/BasicAA/gep-modulo.ll,nuw_nsw_i32_zext,unsupported,b0.1: unsupported result type [16 x i8]
+Analysis/BasicAA/gep-modulo.ll,may_overflow_pointer_diff,unsupported,b0.1: unsupported result type [16 x i8]
+Analysis/BasicAA/gep-modulo.ll,may_overflow_mul_scale_neg,unsupported,b0.1: unsupported result type [200 x [6 x i8]]
+Analysis/BasicAA/gep-modulo.ll,mul_may_overflow_var_nonzero_minabsvarindex_one_index,unsupported,b0.1: unsupported result type [2000 x i8]
+Analysis/BasicAA/gep-modulo.ll,mul_nsw_var_nonzero_minabsvarindex_one_index,unsupported,b0.1: unsupported result type [2000 x i8]
+Analysis/BasicAA/gep-modulo.ll,test_pr72831_may_wrap,supported,
+Analysis/BasicAA/gep-modulo.ll,test_pr72831_no_wrap,supported,
+Analysis/BasicAA/gep-nuw-alias.ll,test_no_lower_bound,unsupported,b0.1: only inbounds getelementptr is supported
+Analysis/BasicAA/gep-nuw-alias.ll,test_lower_bound_lt_size,unsupported,b0.1: only inbounds getelementptr is supported
+Analysis/BasicAA/gep-nuw-alias.ll,test_lower_bound_ge_size,unsupported,b0.1: only inbounds getelementptr is supported
+Analysis/BasicAA/gep-nuw-alias.ll,test_not_all_nuw,unsupported,b0.1: only inbounds getelementptr is supported
+Analysis/BasicAA/gep-nuw-alias.ll,test_multi_step_not_all_nuw,unsupported,b0.1: only inbounds getelementptr is supported
+Analysis/BasicAA/gep-nuw-alias.ll,test_multi_step_all_nuw,unsupported,b0.1: only inbounds getelementptr is supported
+Analysis/BasicAA/gep-nuw-alias.ll,test_struct_no_nuw,unsupported,b0.1: only inbounds getelementptr is supported
+Analysis/BasicAA/gep-nuw-alias.ll,test_struct_nuw,unsupported,b0.1: only inbounds getelementptr is supported
+Analysis/BasicAA/gep-nuw-alias.ll,constant_offset_overflow,unsupported,b0.1: only inbounds getelementptr is supported
+Analysis/BasicAA/gep-nuw-alias.ll,equal_var_idx_noalias,unsupported,b0.1: only inbounds getelementptr is supported
+Analysis/BasicAA/gep-nuw-alias.ll,equal_var_idx_alias,unsupported,b0.1: only inbounds getelementptr is supported
+Analysis/BasicAA/gep-nuw-alias.ll,both_var_idx,unsupported,b0.1: only inbounds getelementptr is supported
+Analysis/BasicAA/gep-nuw-alias.ll,add_no_nuw,unsupported,b0.3: only inbounds getelementptr is supported
+Analysis/BasicAA/gep-nuw-alias.ll,add_nuw,unsupported,b0.3: only inbounds getelementptr is supported
+Analysis/BasicAA/gep-nuw-alias.ll,add_no_nuw_scale,unsupported,b0.3: only inbounds getelementptr is supported
+Analysis/BasicAA/gep-nuw-alias.ll,add_nuw_scale,unsupported,b0.3: only inbounds getelementptr is supported
+Analysis/BasicAA/gep-nuw-alias.ll,sub_nuw,unsupported,b0.3: only inbounds getelementptr is supported
+Analysis/BasicAA/gep-nuw-alias.ll,mul_no_nuw,unsupported,b0.4: only inbounds getelementptr is supported
+Analysis/BasicAA/gep-nuw-alias.ll,mul_nuw,unsupported,b0.4: only inbounds getelementptr is supported
+Analysis/BasicAA/gep-nuw-alias.ll,shl_no_nuw,unsupported,b0.4: only inbounds getelementptr is supported
+Analysis/BasicAA/gep-nuw-alias.ll,shl_nuw,unsupported,b0.4: only inbounds getelementptr is supported
+Analysis/BasicAA/getmodrefinfo-cs-cs.ll,test0,unsupported,b0.1: unsupported opcode call
+Analysis/BasicAA/getmodrefinfo-cs-cs.ll,test1,unsupported,b0.1: unsupported opcode call
+Analysis/BasicAA/global-size.ll,test1,unsupported,Unsupported pointer operand: @B = global i16 8
+Analysis/BasicAA/global-size.ll,test1_as1,unsupported,Only integer and default-address-space pointer arguments are supported
+Analysis/BasicAA/global-size.ll,test2,unsupported,Unsupported pointer operand: @window = external global [0 x i8]
+Analysis/BasicAA/guards.ll,test1,unsupported,b0.3: unsupported opcode call
+Analysis/BasicAA/guards.ll,test2,unsupported,b0.1: unsupported opcode call
+Analysis/BasicAA/index-size.ll,mustalias_due_to_index_size,unsupported,b0.2: only inbounds getelementptr is supported
+Analysis/BasicAA/intrinsics-arm.ll,test1,unsupported,Only integer and default-address-space pointer arguments are supported
+Analysis/BasicAA/intrinsics.ll,test0,unsupported,Only integer and default-address-space pointer arguments are supported
+Analysis/BasicAA/inttoptr_constexpr.ll,inttoptr_alloca,unsupported,b0.2: unsupported opcode ptrtoint
+Analysis/BasicAA/inttoptr_constexpr.ll,inttoptr_alloca_unknown_relation,unsupported,b0.2: unsupported opcode ptrtoint
+Analysis/BasicAA/inttoptr_constexpr.ll,inttoptr_alloca_noescape,unsupported,Unsupported pointer operand: ptr inttoptr (i64 -1 to ptr)
+Analysis/BasicAA/inttoptr_constexpr.ll,inttoptr_noalias,unsupported,b0.1: unsupported opcode ptrtoint
+Analysis/BasicAA/inttoptr_constexpr.ll,inttoptr_noalias_noescape,unsupported,Unsupported pointer operand: ptr inttoptr (i64 -1 to ptr)
+Analysis/BasicAA/invalidation.ll,foo,unsupported,All CFG instructions must be able to reach the exit
+Analysis/BasicAA/invariant_group.ll,testLaunderInvariantGroupIsNotEscapeSource,unsupported,"b0.2: unsupported result type %struct.A.8 = type <{ ptr, i8 }>"
+Analysis/BasicAA/invariant_load.ll,foo,supported,
+Analysis/BasicAA/issue103500.ll,indexing_different_sized_addrspace,unsupported,Only integer and default-address-space pointer arguments are supported
+Analysis/BasicAA/libfuncs-darwin.ll,test_memset_pattern4_const_size,unsupported,b0.3: unsupported opcode call
+Analysis/BasicAA/libfuncs-darwin.ll,test_memset_pattern4_variable_size,unsupported,b0.3: unsupported opcode call
+Analysis/BasicAA/libfuncs-darwin.ll,test_memset_pattern8_const_size,unsupported,b0.3: unsupported opcode call
+Analysis/BasicAA/libfuncs-darwin.ll,test_memset_pattern8_variable_size,unsupported,b0.3: unsupported opcode call
+Analysis/BasicAA/libfuncs-darwin.ll,test_memset_pattern16_const_size,unsupported,b0.3: unsupported opcode call
+Analysis/BasicAA/libfuncs-darwin.ll,test_memset_pattern16_variable_size,unsupported,b0.3: unsupported opcode call
+Analysis/BasicAA/libfuncs.ll,test_memcmp_const_size,unsupported,b0.3: unsupported opcode call
+Analysis/BasicAA/libfuncs.ll,test_memcmp_variable_size,unsupported,b0.3: unsupported opcode call
+Analysis/BasicAA/libfuncs.ll,test_bcmp_const_size,unsupported,b0.3: unsupported opcode call
+Analysis/BasicAA/libfuncs.ll,test_bcmp_variable_size,unsupported,b0.3: unsupported opcode call
+Analysis/BasicAA/libfuncs.ll,test_memchr_const_size,unsupported,b0.1: unsupported opcode call
+Analysis/BasicAA/libfuncs.ll,test_memccpy_const_size,unsupported,b0.3: unsupported opcode call
+Analysis/BasicAA/libfuncs.ll,test_strcat_read_write_after,unsupported,b0.3: only inbounds getelementptr is supported
+Analysis/BasicAA/libfuncs.ll,test_strncat_read_write_after,unsupported,b0.3: only inbounds getelementptr is supported
+Analysis/BasicAA/libfuncs.ll,test_strcpy_read_write_after,unsupported,b0.3: only inbounds getelementptr is supported
+Analysis/BasicAA/libfuncs.ll,test_strncpy_const_size,unsupported,b0.3: unsupported opcode call
+Analysis/BasicAA/libfuncs.ll,test_strncpy_variable_size,unsupported,b0.3: unsupported opcode call
+Analysis/BasicAA/libfuncs.ll,test_memset_chk_const_size,unsupported,b0.2: unsupported opcode call
+Analysis/BasicAA/libfuncs.ll,test_memset_chk_variable_size,unsupported,b0.2: unsupported opcode call
+Analysis/BasicAA/libfuncs.ll,test_memcpy_chk_const_size,unsupported,b0.2: unsupported opcode call
+Analysis/BasicAA/libfuncs.ll,test_memcpy_chk_variable_size,unsupported,b0.2: unsupported opcode call
+Analysis/BasicAA/memset-pattern.ll,test_memset_pattern4_const_size,unsupported,b0.2: unsupported opcode call
+Analysis/BasicAA/modref.ll,test0,unsupported,b0.2: unsupported opcode call
+Analysis/BasicAA/modref.ll,test1,unsupported,b0.4: unsupported opcode call
+Analysis/BasicAA/modref.ll,test2,unsupported,b0.1: only inbounds getelementptr is supported
+Analysis/BasicAA/modref.ll,test2a,unsupported,b0.1: only inbounds getelementptr is supported
+Analysis/BasicAA/modref.ll,test3,unsupported,b0.2: only inbounds getelementptr is supported
+Analysis/BasicAA/modref.ll,test3a,unsupported,b0.2: only inbounds getelementptr is supported
+Analysis/BasicAA/modref.ll,test4,unsupported,Unsupported pointer operand: @G1 = external global i32
+Analysis/BasicAA/modref.ll,test5,unsupported,Unsupported pointer operand: @G1 = external global i32
+Analysis/BasicAA/modref.ll,test6,unsupported,b0.2: unsupported opcode va_arg
+Analysis/BasicAA/modref.ll,test7,unsupported,b0.4: unsupported opcode call
+Analysis/BasicAA/modref.ll,test8,unsupported,b0.2: unsupported opcode call
+Analysis/BasicAA/modref.ll,test9,unsupported,b0.2: unsupported opcode call
+Analysis/BasicAA/modref.ll,test10,unsupported,b0.2: unsupported opcode call
+Analysis/BasicAA/modref.ll,test11,unsupported,b0.2: unsupported opcode call
+Analysis/BasicAA/modref.ll,test12,unsupported,b0.2: unsupported opcode call
+Analysis/BasicAA/modref.ll,test13,unsupported,b0.2: unsupported opcode call
+Analysis/BasicAA/must-and-partial.ll,test0,unsupported,b0.1: only inbounds getelementptr is supported
+Analysis/BasicAA/must-and-partial.ll,test1,unsupported,b0.1: only inbounds getelementptr is supported
+Analysis/BasicAA/negoffset.ll,arr,unsupported,b0.2: unsupported opcode call
+Analysis/BasicAA/negoffset.ll,arg,unsupported,b0.1: unsupported opcode call
+Analysis/BasicAA/negoffset.ll,global,unsupported,b0.1: unsupported opcode call
+Analysis/BasicAA/negoffset.ll,struct,unsupported,b0.2: unsupported opcode call
+Analysis/BasicAA/negoffset.ll,complex1,unsupported,b0.2: unsupported opcode call
+Analysis/BasicAA/negoffset.ll,complex2,unsupported,b0.3: unsupported opcode call
+Analysis/BasicAA/negoffset.ll,pointer_offset,supported,
+Analysis/BasicAA/negoffset.ll,one_size_unknown,unsupported,b0.2: unsupported opcode call
+Analysis/BasicAA/negoffset.ll,all_inbounds,unsupported,b0.2: unsupported opcode call
+Analysis/BasicAA/negoffset.ll,common_factor,unsupported,b0.2: unsupported opcode call
+Analysis/BasicAA/no-escape-call.ll,foo,unsupported,b0.2: unsupported opcode call
+Analysis/BasicAA/noalias-bugs.ll,testcase,supported,
+Analysis/BasicAA/noalias-geps.ll,test,unsupported,b0.1: only inbounds getelementptr is supported
+Analysis/BasicAA/noalias-geps.ll,test2,unsupported,b0.1: only inbounds getelementptr is supported
+Analysis/BasicAA/noalias-inttoptr.ll,test1,unsupported,b0.1: unsupported opcode inttoptr
+Analysis/BasicAA/noalias-inttoptr.ll,test2,unsupported,b0.2: unsupported opcode inttoptr
+Analysis/BasicAA/noalias-inttoptr.ll,test3,unsupported,b0.1: unsupported opcode call
+Analysis/BasicAA/noalias-inttoptr.ll,test4,unsupported,b0.2: unsupported opcode call
+Analysis/BasicAA/noalias-inttoptr.ll,test5,unsupported,b0.1: unsupported opcode inttoptr
+Analysis/BasicAA/noalias-param.ll,no,unsupported,b0.2: unsupported opcode call
+Analysis/BasicAA/noalias-param.ll,yes,unsupported,b0.2: unsupported opcode call
+Analysis/BasicAA/noalias-param.ll,byval,unsupported,b0.2: unsupported opcode call
+Analysis/BasicAA/noalias-scope-decl.ll,test1,unsupported,b0.3: unsupported opcode call
+Analysis/BasicAA/noalias-wraparound-bug.ll,foo,unsupported,b0.1: only inbounds getelementptr is supported
+Analysis/BasicAA/nocapture.ll,test2,unsupported,b0.2: unsupported opcode call
+Analysis/BasicAA/nocapture.ll,test4,unsupported,b0.2: unsupported opcode call
+Analysis/BasicAA/non-equal-select.ll,select_in_gep1,unsupported,"Unsupported pointer operand: @G = global [10 x i32] zeroinitializer, align 4"
+Analysis/BasicAA/non-equal-select.ll,select_in_gep2,unsupported,"Unsupported pointer operand: @G = global [10 x i32] zeroinitializer, align 4"
+Analysis/BasicAA/non-equal-select.ll,two_selects_in_gep_same_cond,unsupported,"Unsupported pointer operand: @G = global [10 x i32] zeroinitializer, align 4"
+Analysis/BasicAA/non-equal-select.ll,two_selects_in_gep_different_cond1,unsupported,"Unsupported pointer operand: @G = global [10 x i32] zeroinitializer, align 4"
+Analysis/BasicAA/non-equal-select.ll,two_selects_in_gep_different_cond2,unsupported,"Unsupported pointer operand: @G = global [10 x i32] zeroinitializer, align 4"
+Analysis/BasicAA/nusw_nuw_nonneg.ll,test,unsupported,b0.1: only inbounds getelementptr is supported
+Analysis/BasicAA/phi-aa.ll,foo,unsupported,Unsupported pointer operand: i32 0
+Analysis/BasicAA/phi-aa.ll,pr18068,unsupported,b1.2: unsupported opcode call
+Analysis/BasicAA/phi-aa.ll,loop_phi_chain,unsupported,Unsupported pointer operand: @X = common global i32 0
+Analysis/BasicAA/phi-aa.ll,phi_and_select,supported,
+Analysis/BasicAA/phi-aa.ll,phi_and_phi_cycle,unsupported,b1.3: only inbounds getelementptr is supported
+Analysis/BasicAA/phi-aa.ll,phi_and_gep_unknown_size,unsupported,b3.3: unsupported opcode call
+Analysis/BasicAA/phi-aa.ll,unsound_inequality,unsupported,All CFG instructions must be reachable from entry
+Analysis/BasicAA/phi-aa.ll,single_arg_phi,unsupported,All CFG instructions must be reachable from entry
+Analysis/BasicAA/phi-aa.ll,phi_of_geps_based_on_alloca,unsupported,b1.1: only inbounds getelementptr is supported
+Analysis/BasicAA/phi-aa.ll,pr59360,unsupported,All CFG instructions must be reachable from entry
+Analysis/BasicAA/phi-and-select.ll,foo,unsupported,b3.3: unsupported operand: double 0.000000e+00
+Analysis/BasicAA/phi-and-select.ll,bar,unsupported,b0.3: unsupported operand: double 0.000000e+00
+Analysis/BasicAA/phi-and-select.ll,qux,unsupported,b6.2: unsupported operand: double 0.000000e+00
+Analysis/BasicAA/phi-and-select.ll,fin,unsupported,b0.3: unsupported operand: double 0.000000e+00
+Analysis/BasicAA/phi-and-select.ll,select_backedge,unsupported,All CFG instructions must be reachable from entry
+Analysis/BasicAA/phi-loop.ll,test2,unsupported,b3.11: only inbounds getelementptr is supported
+Analysis/BasicAA/phi-spec-order.ll,s000,unsupported,"Unsupported pointer operand: ptr getelementptr inbounds ([16000 x double], ptr @Y, i64 0, i64 8)"
+Analysis/BasicAA/phi-speculation.ll,test_noalias_1,supported,
+Analysis/BasicAA/phi-speculation.ll,test_noalias_2,supported,
+Analysis/BasicAA/phi-speculation.ll,test_noalias_3,supported,
+Analysis/BasicAA/phi-speculation.ll,test_different_stride_noalias,unsupported,b1.5: only inbounds getelementptr is supported
+Analysis/BasicAA/phi-speculation.ll,test_no_loop_mustalias,supported,
+Analysis/BasicAA/phi-speculation.ll,test_same_stride_mustalias,unsupported,b1.5: only inbounds getelementptr is supported
+Analysis/BasicAA/phi-speculation.ll,test_different_stride_mustalias,unsupported,b1.5: only inbounds getelementptr is supported
+Analysis/BasicAA/phi-values-usage.ll,fn,unsupported,Unsupported pointer operand: ptr undef
+Analysis/BasicAA/phi-values-usage.ll,fn2,unsupported,"Unsupported pointer operand: @c = external global ptr, align 1"
+Analysis/BasicAA/pr18573.ll,foo1,unsupported,b0.1: unsupported result type <8 x i32>
+Analysis/BasicAA/pr18573.ll,foo2,unsupported,b0.1: unsupported result type <8 x i32>
+Analysis/BasicAA/pr31761.ll,ham,unsupported,b0.2: only inbounds getelementptr is supported
+Analysis/BasicAA/pr35821.ll,patatino,unsupported,Unsupported pointer operand: ptr undef
+Analysis/BasicAA/pr35843.ll,patatino,unsupported,Unsupported pointer operand: ptr undef
+Analysis/BasicAA/pr52735.ll,foo,unsupported,b0.2: unsupported opcode callbr
+Analysis/BasicAA/pr69096.ll,pr69096,unsupported,b1.4: only inbounds getelementptr is supported
+Analysis/BasicAA/ptr-vector.ll,test,unsupported,Only integer and default-address-space pointer arguments are supported
+Analysis/BasicAA/ptrmask.ll,test_noalias,unsupported,b0.1: unsupported opcode call
+Analysis/BasicAA/ptrmask.ll,test_alias,unsupported,b0.1: unsupported opcode call
+Analysis/BasicAA/pure-const-dce.ll,test,unsupported,b0.1: unsupported opcode call
+Analysis/BasicAA/q.bad.ll,test_zext_sext_amounts255,supported,
+Analysis/BasicAA/q.bad.ll,test_zext_sext_amounts,supported,
+Analysis/BasicAA/q.bad.ll,based_on_pr18068,supported,
+Analysis/BasicAA/q.bad.ll,test_path_dependence,supported,
+Analysis/BasicAA/q.bad.ll,test_zext_sext_255,supported,
+Analysis/BasicAA/q.bad.ll,test_zext_sext_num,supported,
+Analysis/BasicAA/q.bad.ll,uncompressStream,supported,
+Analysis/BasicAA/q.bad.ll,constantOffsetHeuristic_i3_i32,supported,
+Analysis/BasicAA/q.bad.ll,constantOffsetHeuristic_i8_i32,supported,
+Analysis/BasicAA/q.bad.ll,constantOffsetHeuristic_i3_i8,supported,
+Analysis/BasicAA/q.bad.ll,constantOffsetHeuristic_i8_i8,supported,
+Analysis/BasicAA/q.bad.ll,different_large_bitwidths,unsupported,b0.1: only inbounds getelementptr is supported
+Analysis/BasicAA/range.ll,t1,supported,
+Analysis/BasicAA/range.ll,t2_fwd,supported,
+Analysis/BasicAA/range.ll,t2_rev,supported,
+Analysis/BasicAA/range.ll,t3_fwd,supported,
+Analysis/BasicAA/range.ll,t3_rev,supported,
+Analysis/BasicAA/range.ll,member_after,supported,
+Analysis/BasicAA/range.ll,member_after_rev,supported,
+Analysis/BasicAA/range.ll,member_before,supported,
+Analysis/BasicAA/range.ll,member_before_rev,supported,
+Analysis/BasicAA/range.ll,t5,unsupported,"b0.4: unsupported result type %struct.S2 = type { i32, [4 x i32], [4 x i32] }"
+Analysis/BasicAA/range.ll,t6,unsupported,"b0.4: unsupported result type %struct.S2 = type { i32, [4 x i32], [4 x i32] }"
+Analysis/BasicAA/range.ll,t7,unsupported,"b0.4: unsupported result type %struct.S2 = type { i32, [4 x i32], [4 x i32] }"
+Analysis/BasicAA/range.ll,t8,unsupported,"b0.4: unsupported result type %struct.S2 = type { i32, [4 x i32], [4 x i32] }"
+Analysis/BasicAA/range.ll,t9,unsupported,"b0.4: unsupported result type %struct.S2 = type { i32, [4 x i32], [4 x i32] }"
+Analysis/BasicAA/range.ll,t10,unsupported,"b0.4: unsupported result type %struct.S2 = type { i32, [4 x i32], [4 x i32] }"
+Analysis/BasicAA/range.ll,zeroext_index,unsupported,b0.4: unsupported result type [256 x i32]
+Analysis/BasicAA/range.ll,multiple,unsupported,b0.3: only inbounds getelementptr is supported
+Analysis/BasicAA/range.ll,benign_overflow,unsupported,b0.2: unsupported opcode call
+Analysis/BasicAA/range.ll,pr63266,unsupported,b0.2: only inbounds getelementptr is supported
+Analysis/BasicAA/range.ll,select_in_gep,unsupported,"Unsupported pointer operand: @G = global [10 x i32] zeroinitializer, align 4"
+Analysis/BasicAA/recphi.ll,simple,unsupported,b0.1: unsupported result type float
+Analysis/BasicAA/recphi.ll,notmust,unsupported,b0.2: unsupported result type [2 x i32]
+Analysis/BasicAA/recphi.ll,reverse,unsupported,b0.2: unsupported result type [10 x i32]
+Analysis/BasicAA/recphi.ll,negative,unsupported,b0.2: unsupported result type [3 x i16]
+Analysis/BasicAA/recphi.ll,dynamic_offset,unsupported,b1.2: unsupported opcode call
+Analysis/BasicAA/recphi.ll,symmetry,supported,
+Analysis/BasicAA/recphi.ll,nested_loop,supported,
+Analysis/BasicAA/recphi.ll,nested_loop2,supported,
+Analysis/BasicAA/recphi.ll,nested_loop3,supported,
+Analysis/BasicAA/recphi.ll,sibling_loop,supported,
+Analysis/BasicAA/recphi.ll,sibling_loop2,supported,
+Analysis/BasicAA/recphi.ll,phi_contains_self,unsupported,All CFG instructions must be reachable from entry
+Analysis/BasicAA/returned.ll,test_simple,unsupported,b0.3: unsupported opcode call
+Analysis/BasicAA/separate_storage-alias-sets.ll,arg_arg,unsupported,b0.1: unsupported opcode call
+Analysis/BasicAA/separate_storage-alias-sets.ll,arg_inst,unsupported,b0.2: unsupported opcode call
+Analysis/BasicAA/separate_storage-alias-sets.ll,inst_inst,unsupported,b0.3: unsupported opcode call
+Analysis/BasicAA/separate_storage.ll,simple_no,supported,
+Analysis/BasicAA/separate_storage.ll,simple_yes,unsupported,b0.1: unsupported opcode call
+Analysis/BasicAA/separate_storage.ll,ptr_to_ptr_no,supported,
+Analysis/BasicAA/separate_storage.ll,ptr_to_ptr_yes,unsupported,b0.2: unsupported opcode call
+Analysis/BasicAA/separate_storage.ll,flow_sensitive,unsupported,b2.1: unsupported opcode call
+Analysis/BasicAA/separate_storage.ll,flow_sensitive_with_dominator,unsupported,b0.1: unsupported opcode call
+Analysis/BasicAA/separate_storage.ll,offset_agnostic,unsupported,b0.5: unsupported opcode call
+Analysis/BasicAA/sequential-gep.ll,t1,unsupported,b0.3: only inbounds getelementptr is supported
+Analysis/BasicAA/sequential-gep.ll,t2,unsupported,b0.3: only inbounds getelementptr is supported
+Analysis/BasicAA/sequential-gep.ll,t3,unsupported,b0.3: only inbounds getelementptr is supported
+Analysis/BasicAA/sequential-gep.ll,t4,unsupported,b0.3: only inbounds getelementptr is supported
+Analysis/BasicAA/sequential-gep.ll,t5,unsupported,b0.3: only inbounds getelementptr is supported
+Analysis/BasicAA/sequential-gep.ll,add_non_zero_simple,unsupported,b0.3: only inbounds getelementptr is supported
+Analysis/BasicAA/sequential-gep.ll,add_non_zero_different_scales,unsupported,b0.3: only inbounds getelementptr is supported
+Analysis/BasicAA/sequential-gep.ll,add_non_zero_different_sizes,unsupported,b0.3: only inbounds getelementptr is supported
+Analysis/BasicAA/sequential-gep.ll,add_non_zero_with_offset,unsupported,b0.3: only inbounds getelementptr is supported
+Analysis/BasicAA/sequential-gep.ll,add_non_zero_assume,unsupported,b0.2: unsupported opcode call
+Analysis/BasicAA/sequential-gep.ll,non_zero_index_simple,unsupported,b0.2: only inbounds getelementptr is supported
+Analysis/BasicAA/sequential-gep.ll,non_zero_index_with_offset,unsupported,b0.2: only inbounds getelementptr is supported
+Analysis/BasicAA/sequential-gep.ll,non_zero_index_assume,unsupported,b0.2: unsupported opcode call
+Analysis/BasicAA/size-overflow.ll,test,unsupported,b0.1: only inbounds getelementptr is supported
+Analysis/BasicAA/smaller-index-size-overflow.ll,test,unsupported,Only integer and default-address-space pointer arguments are supported
+Analysis/BasicAA/store-promote.ll,test1,unsupported,Unsupported pointer operand: @A = global i32 7
+Analysis/BasicAA/store-promote.ll,test2,unsupported,Unsupported pointer operand: @A = global i32 7
+Analysis/BasicAA/struct-geps.ll,test_simple,unsupported,"b0.4: unsupported result type %struct.12 = type { i32, i32, i32 }"
+Analysis/BasicAA/struct-geps.ll,test_not_inbounds,unsupported,b0.1: only inbounds getelementptr is supported
+Analysis/BasicAA/struct-geps.ll,test_nusw,unsupported,b0.1: only inbounds getelementptr is supported
+Analysis/BasicAA/struct-geps.ll,test_in_array,unsupported,b0.4: unsupported result type [1 x %struct.12]
+Analysis/BasicAA/struct-geps.ll,test_in_3d_array,unsupported,b0.4: unsupported result type [1 x [1 x [1 x %struct.12]]]
+Analysis/BasicAA/struct-geps.ll,test_same_underlying_object_same_indices,supported,
+Analysis/BasicAA/struct-geps.ll,test_same_underlying_object_different_indices,supported,
+Analysis/BasicAA/struct-geps.ll,test_struct_in_array,supported,
+Analysis/BasicAA/struct-geps.ll,test_different_index_types,supported,
+Analysis/BasicAA/tail-byval.ll,tailbyval,unsupported,b0.3: unsupported opcode call
+Analysis/BasicAA/tailcall-modref.ll,test,unsupported,b0.2: unsupported opcode call
+Analysis/BasicAA/underlying-value.ll,func_20,unsupported,Unsupported pointer operand: ptr undef
+Analysis/BasicAA/unreachable-block.ll,func_2,unsupported,b0.1: unsupported opcode unreachable
+Analysis/BasicAA/vscale.ll,gep_alloca_const_offset_1,unsupported,b0.2: only inbounds getelementptr is supported
+Analysis/BasicAA/vscale.ll,gep_alloca_const_offset_2,unsupported,b0.2: only inbounds getelementptr is supported
+Analysis/BasicAA/vscale.ll,gep_alloca_const_offset_3,unsupported,b0.2: only inbounds getelementptr is supported
+Analysis/BasicAA/vscale.ll,gep_alloca_const_offset_4,unsupported,b0.2: only inbounds getelementptr is supported
+Analysis/BasicAA/vscale.ll,gep_alloca_symbolic_offset,unsupported,b0.2: only inbounds getelementptr is supported
+Analysis/BasicAA/vscale.ll,gep_same_base_const_offset,unsupported,b0.1: only inbounds getelementptr is supported
+Analysis/BasicAA/vscale.ll,gep_same_base_symbolic_offset,unsupported,b0.1: only inbounds getelementptr is supported
+Analysis/BasicAA/vscale.ll,gep_different_base_const_offset,unsupported,b0.1: only inbounds getelementptr is supported
+Analysis/BasicAA/vscale.ll,gep_llvm_vscale_no_alias,unsupported,b0.1: unsupported opcode call
+Analysis/BasicAA/vscale.ll,gep_llvm_vscale_squared_may_alias,unsupported,b0.1: unsupported opcode call
+Analysis/BasicAA/vscale.ll,gep_bitcast_1,unsupported,b0.1: only inbounds getelementptr is supported
+Analysis/BasicAA/vscale.ll,gep_bitcast_2,unsupported,b0.1: only inbounds getelementptr is supported
+Analysis/BasicAA/vscale.ll,gep_neg_notscalable,unsupported,b0.1: only inbounds getelementptr is supported
+Analysis/BasicAA/vscale.ll,gep_neg_scalable,unsupported,b0.1: only inbounds getelementptr is supported
+Analysis/BasicAA/vscale.ll,gep_pos_notscalable,unsupported,b0.1: only inbounds getelementptr is supported
+Analysis/BasicAA/vscale.ll,gep_pos_scalable,unsupported,b0.1: only inbounds getelementptr is supported
+Analysis/BasicAA/vscale.ll,v1v2types,unsupported,b0.1: only inbounds getelementptr is supported
+Analysis/BasicAA/vscale.ll,vscale_neg_notscalable,unsupported,b0.1: unsupported opcode call
+Analysis/BasicAA/vscale.ll,vscale_neg_scalable,unsupported,b0.1: unsupported opcode call
+Analysis/BasicAA/vscale.ll,vscale_pos_notscalable,unsupported,b0.1: unsupported opcode call
+Analysis/BasicAA/vscale.ll,vscale_pos_scalable,unsupported,b0.1: unsupported opcode call
+Analysis/BasicAA/vscale.ll,vscale_v1v2types,unsupported,b0.1: unsupported opcode call
+Analysis/BasicAA/vscale.ll,vscale_negativescale,unsupported,b0.1: unsupported opcode call
+Analysis/BasicAA/vscale.ll,onevscale,unsupported,b0.1: unsupported opcode call
+Analysis/BasicAA/vscale.ll,twovscales,unsupported,b0.1: unsupported opcode call
+Analysis/BasicAA/vscale.ll,gep_recursion_level_1,unsupported,b0.1: only inbounds getelementptr is supported
+Analysis/BasicAA/vscale.ll,gep_recursion_level_1_bitcast,unsupported,b0.1: only inbounds getelementptr is supported
+Analysis/BasicAA/vscale.ll,gep_recursion_level_2,unsupported,b0.1: only inbounds getelementptr is supported
+Analysis/BasicAA/vscale.ll,gep_recursion_max_lookup_depth_reached,unsupported,b0.1: only inbounds getelementptr is supported
+Analysis/BasicAA/vscale.ll,gep_2048,unsupported,b0.1: only inbounds getelementptr is supported
+Analysis/BasicAA/vscale.ll,gep_2048_vscalerange,unsupported,b0.1: only inbounds getelementptr is supported
+Analysis/BasicAA/zext-nneg.ll,t1,unsupported,b0.8: unsupported result type float
+Analysis/BasicAA/zext-nneg.ll,t2,unsupported,b0.10: unsupported result type float
+Analysis/BasicAA/zext-nneg.ll,t3,unsupported,b0.11: unsupported result type <2 x float>
+Analysis/BasicAA/zext-nneg.ll,t4,unsupported,b0.11: unsupported result type <2 x float>
+Analysis/BasicAA/zext-nneg.ll,t5,unsupported,b0.2: only inbounds getelementptr is supported
+Analysis/BasicAA/zext-nneg.ll,t6,unsupported,b0.9: unsupported result type float
+Analysis/BasicAA/zext-nneg.ll,t7,unsupported,b0.9: unsupported result type float
+Analysis/BasicAA/zext-nneg.ll,t8,unsupported,b0.7: unsupported result type float
+Analysis/BasicAA/zext-nneg.ll,t9,unsupported,b0.9: unsupported result type float
+Analysis/BasicAA/zext.ll,test_with_zext,unsupported,b0.1: unsupported opcode call
+Analysis/BasicAA/zext.ll,test_with_lshr,unsupported,b0.1: unsupported opcode call
+Analysis/BasicAA/zext.ll,test_with_lshr_different_sizes,unsupported,b0.1: unsupported opcode call
+Analysis/BasicAA/zext.ll,test_with_a_loop,supported,
+Analysis/BasicAA/zext.ll,test_with_varying_base_pointer_in_loop,supported,
+Analysis/BasicAA/zext.ll,test_sign_extension,unsupported,b0.1: unsupported opcode call
+Analysis/BasicAA/zext.ll,test_fe_tools,supported,
+Analysis/BasicAA/zext.ll,test_spec2006,unsupported,"Unsupported pointer operand: @d = global i32 0, align 4"
+Analysis/BasicAA/zext.ll,test_modulo_analysis_easy_case,supported,
+Analysis/BasicAA/zext.ll,test_modulo_analysis_in_loop,supported,
+Analysis/BasicAA/zext.ll,test_modulo_analysis_with_global,unsupported,"Unsupported pointer operand: @b = global i32 0, align 4"
+Analysis/BasicAA/zext.ll,test_const_eval,supported,
+Analysis/BasicAA/zext.ll,test_const_eval_scaled,supported,
+Analysis/BasicAA/zext.ll,foo,unsupported,Only integer and default-address-space pointer arguments are supported
+Analysis/BasicAA/zext.ll,test_shl_nuw_zext,unsupported,b0.5: only inbounds getelementptr is supported
+Analysis/BasicAA/zext.ll,test_shl_nsw_sext,unsupported,b0.5: only inbounds getelementptr is supported
+Analysis/BasicAA/zext.ll,test_implicit_sext,unsupported,b0.4: only inbounds getelementptr is supported
+Analysis/BasicAA/zext.ll,test_partial_decomposition,unsupported,b0.4: only inbounds getelementptr is supported
+Analysis/MemorySSA/allow-check.ll,test_runtime,unsupported,b0.2: unsupported opcode call
+Analysis/MemorySSA/allow-check.ll,test_ubsan,unsupported,b0.2: unsupported opcode call
+Analysis/MemorySSA/assume.ll,foo,unsupported,b0.2: unsupported opcode call
+Analysis/MemorySSA/atomic-clobber.ll,foo,unsupported,b0.2: atomic or volatile memory access is unsupported
+Analysis/MemorySSA/atomic-clobber.ll,bar,unsupported,b0.1: atomic or volatile memory access is unsupported
+Analysis/MemorySSA/atomic-clobber.ll,baz,unsupported,b0.1: atomic or volatile memory access is unsupported
+Analysis/MemorySSA/atomic-clobber.ll,fences,unsupported,b0.1: unsupported opcode fence
+Analysis/MemorySSA/atomic-clobber.ll,seq_cst_clobber,unsupported,b0.1: atomic or volatile memory access is unsupported
+Analysis/MemorySSA/atomic-clobber.ll,check_aa_is_sane,unsupported,b0.1: unsupported opcode cmpxchg
+Analysis/MemorySSA/basicaa-memcpy.ll,source_clobber,unsupported,b0.1: unsupported opcode call
+Analysis/MemorySSA/call-bitcast.ll,foo,unsupported,b0.2: unsupported opcode call
+Analysis/MemorySSA/constant-memory.ll,foo,unsupported,b0.1: unsupported opcode call
+Analysis/MemorySSA/constant-memory.ll,select,unsupported,b0.3: unsupported opcode call
+Analysis/MemorySSA/cyclicphi.ll,quux,unsupported,b3.2: unsupported operand: i64 undef
+Analysis/MemorySSA/cyclicphi.ll,quux_no_null_opt,unsupported,b3.2: unsupported operand: i64 undef
+Analysis/MemorySSA/cyclicphi.ll,quux_skip,unsupported,All CFG instructions must be reachable from entry
+Analysis/MemorySSA/cyclicphi.ll,quux_dominated,unsupported,All CFG instructions must be reachable from entry
+Analysis/MemorySSA/cyclicphi.ll,quux_nodominate,unsupported,All CFG instructions must be reachable from entry
+Analysis/MemorySSA/debugvalue.ll,f_w4_i2,unsupported,b3.1: unsupported operand: i32 undef
+Analysis/MemorySSA/debugvalue2.ll,overflow_iter_var,unsupported,Unsupported pointer operand: ptr undef
+Analysis/MemorySSA/forward-unreachable.ll,test,unsupported,b1.1: unsupported operand: i16 undef
+Analysis/MemorySSA/function-clobber.ll,foo,unsupported,Unsupported pointer operand: @g = external global i32
+Analysis/MemorySSA/function-clobber.ll,bar,unsupported,b0.1: unsupported opcode call
+Analysis/MemorySSA/function-mem-attrs.ll,readonlyAttr,unsupported,Unsupported pointer operand: @g = external global i32
+Analysis/MemorySSA/function-mem-attrs.ll,inaccessableOnlyAttr,unsupported,Unsupported pointer operand: @g = external global i32
+Analysis/MemorySSA/invalidate.ll,main,unsupported,b0.1: unsupported opcode call
+Analysis/MemorySSA/invariant-groups.ll,global,unsupported,Unsupported pointer operand: @g = external global i32
+Analysis/MemorySSA/invariant-groups.ll,global2,unsupported,Unsupported pointer operand: @g = external global i32
+Analysis/MemorySSA/invariant-groups.ll,foo,unsupported,Unsupported pointer operand: @g = external global i32
+Analysis/MemorySSA/invariant-groups.ll,volatile1,unsupported,b0.2: unsupported opcode call
+Analysis/MemorySSA/invariant-groups.ll,volatile2,unsupported,b0.1: atomic or volatile memory access is unsupported
+Analysis/MemorySSA/invariant-groups.ll,skipBarrier,unsupported,b0.2: unsupported opcode call
+Analysis/MemorySSA/invariant-groups.ll,skipBarrier2,unsupported,b0.2: unsupported opcode call
+Analysis/MemorySSA/invariant-groups.ll,handleInvariantGroups,unsupported,Unsupported pointer operand: @g = external global i32
+Analysis/MemorySSA/invariant-groups.ll,loop,unsupported,b0.3: unsupported opcode call
+Analysis/MemorySSA/invariant-groups.ll,loop2,unsupported,b0.2: unsupported opcode call
+Analysis/MemorySSA/invariant-groups.ll,loop3,unsupported,b0.2: unsupported opcode call
+Analysis/MemorySSA/invariant-groups.ll,loop4,unsupported,b0.2: unsupported opcode call
+Analysis/MemorySSA/invariant-groups.ll,optimizable,unsupported,b0.3: unsupported opcode call
+Analysis/MemorySSA/invariant-groups.ll,unoptimizable2,unsupported,b0.3: unsupported opcode call
+Analysis/MemorySSA/lifetime-simple.ll,test,unsupported,b0.1: unsupported opcode call
+Analysis/MemorySSA/load-invariant.ll,foo,unsupported,b0.1: unsupported opcode call
+Analysis/MemorySSA/load-invariant.ll,bar,unsupported,b0.1: unsupported opcode call
+Analysis/MemorySSA/loop-invariant.ll,gep,unsupported,b0.1: only inbounds getelementptr is supported
+Analysis/MemorySSA/loop-invariant.ll,load_entry_block,unsupported,b1.1: only inbounds getelementptr is supported
+Analysis/MemorySSA/loop-rotate-disablebasicaa.ll,main,unsupported,b1.1: unsupported opcode call
+Analysis/MemorySSA/loop-rotate-inv-template.ll,bar,unsupported,"Unsupported pointer operand: ; Function Attrs: memory(read)
+declare dso_local i1 @foo(ptr, ptr) #1 align 32"
+Analysis/MemorySSA/loop-rotate-simplified-clone.ll,test,unsupported,"Unsupported pointer operand: ; Function Attrs: memory(none)
+declare dso_local float @foo(float) #0 align 32"
+Analysis/MemorySSA/loop-rotate-update.ll,test,supported,
+Analysis/MemorySSA/loop-rotate-valuemap.ll,f,unsupported,b2.1: unsupported opcode call
+Analysis/MemorySSA/loop-unswitch.ll,main,unsupported,b1.1: unsupported opcode call
+Analysis/MemorySSA/loop_rotate_remove_trivial_phis.ll,f,unsupported,b1.1: unsupported operand: double undef
+Analysis/MemorySSA/many-dom-backedge.ll,foo,unsupported,b7.2: atomic or volatile memory access is unsupported
+Analysis/MemorySSA/many-doms.ll,foo,unsupported,b7.2: atomic or volatile memory access is unsupported
+Analysis/MemorySSA/multi-edges.ll,foo,supported,
+Analysis/MemorySSA/multiple-backedges-hal.ll,testcase,unsupported,b0.1: unsupported opcode call
+Analysis/MemorySSA/multiple-locations.ll,foo,supported,
+Analysis/MemorySSA/no-disconnected.ll,sink_store,supported,
+Analysis/MemorySSA/noalias-scope-decl.ll,foo,unsupported,b0.2: unsupported opcode call
+Analysis/MemorySSA/nondeterminism.ll,n,unsupported,b13.1: unsupported operand: i16 undef
+Analysis/MemorySSA/optimize-use.ll,main,unsupported,b0.1: unsupported opcode call
+Analysis/MemorySSA/phi-translation.ll,check,supported,
+Analysis/MemorySSA/phi-translation.ll,check2,supported,
+Analysis/MemorySSA/phi-translation.ll,cross_phi,supported,
+Analysis/MemorySSA/phi-translation.ll,looped,unsupported,All CFG instructions must be reachable from entry
+Analysis/MemorySSA/phi-translation.ll,looped_visitedonlyonce,unsupported,All CFG instructions must be reachable from entry
+Analysis/MemorySSA/phi-translation.ll,use_not_optimized_due_to_backedge,supported,
+Analysis/MemorySSA/phi-translation.ll,use_not_optimized_due_to_backedge_unknown,supported,
+Analysis/MemorySSA/phi-translation.ll,dont_merge_noalias_simple,unsupported,"Unsupported pointer operand: @c = local_unnamed_addr global [2 x i16] zeroinitializer, align 2"
+Analysis/MemorySSA/phi-translation.ll,dont_merge_noalias_complex,unsupported,"Unsupported pointer operand: @c = local_unnamed_addr global [2 x i16] zeroinitializer, align 2"
+Analysis/MemorySSA/phi-translation.ll,dont_merge_noalias_complex_2,unsupported,b0.2: unsupported opcode call
+Analysis/MemorySSA/phi-translation.ll,phi_with_constant_values,unsupported,"Unsupported pointer operand: @c = local_unnamed_addr global [2 x i16] zeroinitializer, align 2"
+Analysis/MemorySSA/phi-translation.ll,use_clobbered_by_def_in_loop,unsupported,b0.2: unsupported opcode call
+Analysis/MemorySSA/phi-translation.ll,another_loop_clobber_inc,unsupported,b0.2: unsupported opcode call
+Analysis/MemorySSA/phi-translation.ll,another_loop_clobber_dec,unsupported,b0.2: unsupported opcode call
+Analysis/MemorySSA/pr116227.ll,test,unsupported,b1.1: unsupported opcode call
+Analysis/MemorySSA/pr116227.ll,test_extra_defs,unsupported,b1.2: unsupported opcode call
+Analysis/MemorySSA/pr28880.ll,hoge,unsupported,b1.1: unsupported operand: double undef
+Analysis/MemorySSA/pr36883.ll,vpx_idct32_32_neon,unsupported,Only integer and default-address-space pointer arguments are supported
+Analysis/MemorySSA/pr39197.ll,main,unsupported,b0.1: unsupported opcode call
+Analysis/MemorySSA/pr39197.ll,func_1,unsupported,b0.2: unsupported opcode call
+Analysis/MemorySSA/pr39197.ll,safe_sub_func_uint8_t_u_u,supported,
+Analysis/MemorySSA/pr39197.ll,safe_add_func_int64_t_s_s,supported,
+Analysis/MemorySSA/pr39197.ll,safe_rshift_func_int16_t_s_u,supported,
+Analysis/MemorySSA/pr39197.ll,safe_div_func_uint8_t_u_u,supported,
+Analysis/MemorySSA/pr39197.ll,safe_mul_func_uint16_t_u_u,supported,
+Analysis/MemorySSA/pr39197.ll,safe_mul_func_int16_t_s_s,supported,
+Analysis/MemorySSA/pr39197.ll,safe_div_func_int32_t_s_s,supported,
+Analysis/MemorySSA/pr39197.ll,safe_sub_func_int16_t_s_s,supported,
+Analysis/MemorySSA/pr39197.ll,safe_add_func_uint16_t_u_u,supported,
+Analysis/MemorySSA/pr39197.ll,safe_div_func_int8_t_s_s,supported,
+Analysis/MemorySSA/pr39197.ll,safe_add_func_int16_t_s_s,supported,
+Analysis/MemorySSA/pr39197.ll,safe_add_func_uint8_t_u_u,supported,
+Analysis/MemorySSA/pr40037.ll,func_23,unsupported,Unsupported pointer operand: ptr undef
+Analysis/MemorySSA/pr40038.ll,main,unsupported,b0.1: unsupported opcode call
+Analysis/MemorySSA/pr40038.ll,func_1,unsupported,b0.1: unsupported opcode call
+Analysis/MemorySSA/pr40038.ll,func_2,unsupported,"Unsupported pointer operand: @g_80 = external dso_local global i32, align 4"
+Analysis/MemorySSA/pr40509.ll,func_47,unsupported,b1.2: unsupported operand: i16 undef
+Analysis/MemorySSA/pr40749.ll,foo1,unsupported,"Unsupported pointer operand: @g_3 = external dso_local local_unnamed_addr global i32, align 4"
+Analysis/MemorySSA/pr40749_2.ll,ff6,unsupported,"Unsupported pointer operand: @g_92 = external dso_local local_unnamed_addr global i16, align 2"
+Analysis/MemorySSA/pr40754.ll,func_65,unsupported,"Unsupported pointer operand: @g_185 = external dso_local local_unnamed_addr global i32, align 4"
+Analysis/MemorySSA/pr41254.ll,func_45,unsupported,"Unsupported pointer operand: ptr getelementptr inbounds ({ i32, i16, i32, i8, i8, i32, i32 }, ptr @g_328, i64 0, i32 5)"
+Analysis/MemorySSA/pr41640.ll,f1,unsupported,b9.1: unsupported opcode call
+Analysis/MemorySSA/pr41853.ll,func,unsupported,b1.1: unsupported operand: i16 undef
+Analysis/MemorySSA/pr42294.ll,fn1,unsupported,b1.6: unsupported operand: i1 undef
+Analysis/MemorySSA/pr42940.ll,f1,unsupported,b0.1: unsupported operand: i16 undef
+Analysis/MemorySSA/pr42940.ll,f2,unsupported,"Unsupported pointer operand: @g_159 = external dso_local global i32, align 4"
+Analysis/MemorySSA/pr42940.ll,f3,unsupported,b1.1: unsupported operand: i8 undef
+Analysis/MemorySSA/pr42940.ll,f4,unsupported,"Unsupported pointer operand: ptr getelementptr inbounds ([3 x i32], ptr @g_6, i64 0, i64 2)"
+Analysis/MemorySSA/pr42940.ll,f5,unsupported,b0.1: unsupported opcode call
+Analysis/MemorySSA/pr43044.ll,func_42,unsupported,b11.1: unsupported opcode call
+Analysis/MemorySSA/pr43317.ll,main,unsupported,b0.1: unsupported operand: i32 undef
+Analysis/MemorySSA/pr43320.ll,e,unsupported,b1.2: unsupported operand: i32 undef
+Analysis/MemorySSA/pr43426.ll,d,unsupported,b2.1: unsupported operand: i1 undef
+Analysis/MemorySSA/pr43427.ll,f,unsupported,b1.1: unsupported operand: i16 undef
+Analysis/MemorySSA/pr43438.ll,main,unsupported,b2.1: unsupported operand: i16 undef
+Analysis/MemorySSA/pr43438.ll,f,unsupported,b1.1: unsupported operand: i16 undef
+Analysis/MemorySSA/pr43493.ll,func_35,unsupported,Unsupported pointer operand: ptr undef
+Analysis/MemorySSA/pr43540.ll,foo,unsupported,b2.1: unsupported opcode call
+Analysis/MemorySSA/pr43541.ll,f,unsupported,Unsupported pointer operand: ptr undef
+Analysis/MemorySSA/pr43569.ll,c,unsupported,b0.1: unsupported opcode call
+Analysis/MemorySSA/pr43641.ll,c,unsupported,b2.1: unsupported opcode call
+Analysis/MemorySSA/pr44027.ll,f,unsupported,b0.2: unsupported opcode invoke
+Analysis/MemorySSA/pr44029.ll,f,unsupported,b0.1: unsupported opcode invoke
+Analysis/MemorySSA/pr45927.ll,main,unsupported,"Unsupported pointer operand: @c = external dso_local global i16, align 1"
+Analysis/MemorySSA/pr45976.ll,f0,unsupported,b1.1: unsupported opcode call
+Analysis/MemorySSA/pr46275.ll,foo,unsupported,b2.1: unsupported opcode call
+Analysis/MemorySSA/pr46574.ll,func_22,unsupported,Unsupported pointer operand: ptr undef
+Analysis/MemorySSA/pr49859.ll,func,unsupported,b0.6: unsupported opcode call
+Analysis/MemorySSA/print-dot-cfg-mssa.ll,f,unsupported,b4.1: unsupported opcode call
+Analysis/MemorySSA/print-walker.ll,test,supported,
+Analysis/MemorySSA/ptr-const-mem.ll,cmp_constant,unsupported,"Unsupported pointer operand: @g4 = external unnamed_addr constant i8, align 1"
+Analysis/MemorySSA/reduce_clobber_limit.ll,func,unsupported,b0.2: unsupported opcode call
+Analysis/MemorySSA/renamephis.ll,f,unsupported,Unsupported pointer operand: ptr undef
+Analysis/MemorySSA/scalable-vec.ll,f,unsupported,Only integer and default-address-space pointer arguments are supported
+Analysis/MemorySSA/scalable-vec.ll,g,unsupported,b0.3: unsupported opcode call
+Analysis/MemorySSA/select-loop-dep.ll,test,unsupported,All CFG instructions must be reachable from entry
+Analysis/MemorySSA/simple_loop_unswitch_nontrivial.ll,Test1,unsupported,b14.1: unsupported opcode unreachable
+Analysis/MemorySSA/simple_loop_unswitch_nontrivial.ll,Test2,unsupported,b12.1: unsupported opcode call
+Analysis/MemorySSA/tbaa.ll,test1_yes,supported,
+Analysis/MemorySSA/unreachable.ll,foo,unsupported,b2.1: unsupported opcode call
+Analysis/MemorySSA/update-remove-dead-blocks.ll,test,unsupported,"Unsupported pointer operand: @c = external global [1 x i32], align 4"
+Analysis/MemorySSA/update_unroll.ll,f,unsupported,Unsupported pointer operand: ptr inttoptr (i64 44 to ptr)
+Analysis/MemorySSA/volatile-clobber.ll,foo,unsupported,b0.2: atomic or volatile memory access is unsupported
+Analysis/MemorySSA/volatile-clobber.ll,volatile_only,unsupported,b0.3: atomic or volatile memory access is unsupported
+Analysis/MemorySSA/volatile-clobber.ll,volatile_atomics,unsupported,b0.3: atomic or volatile memory access is unsupported
+Transforms/Mem2Reg/2002-03-28-UninitializedVal.ll,test,supported,
+Transforms/Mem2Reg/2002-05-01-ShouldNotPromoteThisAlloca.ll,test,supported,
+Transforms/Mem2Reg/2003-04-10-DFNotFound.ll,_Z3barv,unsupported,All CFG instructions must be reachable from entry
+Transforms/Mem2Reg/2003-04-18-DeadBlockProblem.ll,test,unsupported,All CFG instructions must be reachable from entry
+Transforms/Mem2Reg/2003-04-24-MultipleIdenticalSuccessors.ll,test,supported,
+Transforms/Mem2Reg/2003-06-26-IterativePromote.ll,test2,supported,
+Transforms/Mem2Reg/2003-10-05-DeadPHIInsertion.ll,test,unsupported,b1.3: unsupported opcode call
+Transforms/Mem2Reg/2005-06-30-ReadBeforeWrite.ll,zero,unsupported,b3.4: only inbounds getelementptr is supported
+Transforms/Mem2Reg/2005-11-28-Crash.ll,printk,unsupported,All CFG instructions must be reachable from entry
+Transforms/Mem2Reg/2007-08-27-VolatileLoadsStores.ll,f,unsupported,Unsupported pointer operand: i32 0
+Transforms/Mem2Reg/alloca_addrspace.ll,addressspace_alloca,unsupported,b0.1: unsupported result type ptr addrspace(5)
+Transforms/Mem2Reg/atomic.ll,test1,unsupported,b0.2: atomic or volatile memory access is unsupported
+Transforms/Mem2Reg/ConvertDebugInfo.ll,testfunc,unsupported,Only integer and default-address-space pointer arguments are supported
+Transforms/Mem2Reg/ConvertDebugInfo2.ll,baz,unsupported,Unsupported pointer operand: i32 0
+Transforms/Mem2Reg/crash.ll,test1,unsupported,b0.2: unsupported opcode invoke
+Transforms/Mem2Reg/crash.ll,test2,unsupported,All CFG instructions must be reachable from entry
+Transforms/Mem2Reg/dbg-inline-scope-for-phi.ll,get1,unsupported,b0.1: unsupported opcode call
+Transforms/Mem2Reg/dbg-inline-scope-for-phi.ll,get2,supported,
+Transforms/Mem2Reg/dbg-inline-scope-for-phi.ll,bug,unsupported,b0.4: unsupported opcode call
+Transforms/Mem2Reg/dbg_declare_to_value_conversions.ll,foo0,supported,
+Transforms/Mem2Reg/dbg_declare_to_value_conversions.ll,foo1,supported,
+Transforms/Mem2Reg/dbg_declare_to_value_conversions.ll,foo2,supported,
+Transforms/Mem2Reg/debug-alloca-phi-2.ll,scan,unsupported,All CFG instructions must be reachable from entry
+Transforms/Mem2Reg/debug-alloca-phi.ll,scan,unsupported,All CFG instructions must be reachable from entry
+Transforms/Mem2Reg/debug-alloca-vla-1.ll,scan,unsupported,All CFG instructions must be reachable from entry
+Transforms/Mem2Reg/debug-alloca-vla-2.ll,scan,unsupported,All CFG instructions must be reachable from entry
+Transforms/Mem2Reg/ignore-droppable.ll,positive_assume_uses,unsupported,b0.2: unsupported opcode call
+Transforms/Mem2Reg/ignore-droppable.ll,negative_assume_condition_use,unsupported,b0.3: unsupported opcode call
+Transforms/Mem2Reg/ignore-droppable.ll,positive_multiple_assume_uses,unsupported,b0.2: unsupported opcode call
+Transforms/Mem2Reg/ignore-droppable.ll,positive_gep_assume_uses,unsupported,b0.2: only inbounds getelementptr is supported
+Transforms/Mem2Reg/ignore-droppable.ll,positive_mixed_assume_uses,unsupported,b0.2: unsupported opcode call
+Transforms/Mem2Reg/ignore-lifetime.ll,test1,unsupported,b0.2: unsupported opcode call
+Transforms/Mem2Reg/ignore-lifetime.ll,test2,unsupported,b0.2: only inbounds getelementptr is supported
+Transforms/Mem2Reg/opaque-ptr.ll,test_same_type,supported,
+Transforms/Mem2Reg/opaque-ptr.ll,test_different_type,supported,
+Transforms/Mem2Reg/optnone.ll,testfunc,unsupported,Only integer and default-address-space pointer arguments are supported
+Transforms/Mem2Reg/pr24179.ll,test1,unsupported,b1.2: unsupported opcode call
+Transforms/Mem2Reg/pr24179.ll,test2,unsupported,b1.2: unsupported opcode call
+Transforms/Mem2Reg/pr37632-unreachable-list-of-stores.ll,patatino,unsupported,All CFG instructions must be reachable from entry
+Transforms/Mem2Reg/preserve-nonnull-load-metadata.ll,single_store_noundef,supported,
+Transforms/Mem2Reg/preserve-nonnull-load-metadata.ll,single_store_missing_noundef,supported,
+Transforms/Mem2Reg/preserve-nonnull-load-metadata.ll,single_block_noundef,supported,
+Transforms/Mem2Reg/preserve-nonnull-load-metadata.ll,single_block_missing_noundef,supported,
+Transforms/Mem2Reg/preserve-nonnull-load-metadata.ll,multi_block_noundef,supported,
+Transforms/Mem2Reg/preserve-nonnull-load-metadata.ll,multi_block_missing_noundef,supported,
+Transforms/Mem2Reg/preserve-nonnull-load-metadata.ll,no_assume,supported,
+Transforms/Mem2Reg/preserve-nonnull-load-metadata.ll,no_store_single_load_noundef,supported,
+Transforms/Mem2Reg/preserve-nonnull-load-metadata.ll,no_store_multiple_loads_noundef,supported,
+Transforms/Mem2Reg/preserve-nonnull-load-metadata.ll,no_store_single_load_nonnull_noundef,supported,
+Transforms/Mem2Reg/preserve-nonnull-load-metadata.ll,no_store_multiple_loads_nonnull_noundef,supported,
+Transforms/Mem2Reg/PromoteMemToRegister.ll,testfunc,unsupported,Only integer and default-address-space pointer arguments are supported
+Transforms/Mem2Reg/single-store.ll,single_store_literal_poison,unsupported,b1.1: unsupported operand: i8 poison
+Transforms/Mem2Reg/single-store.ll,single_store_maybe_poison,supported,
+Transforms/Mem2Reg/single-store.ll,single_store_cant_be_poison,supported,
+Transforms/Mem2Reg/undef-order.ll,foo,unsupported,b0.2: unsupported opcode call
+Transforms/Mem2Reg/UndefValuesMerge.ll,testfunc,supported,

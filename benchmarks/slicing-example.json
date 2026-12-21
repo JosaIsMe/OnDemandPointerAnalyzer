@@ -1,0 +1,18 @@
+{
+  "entry": "addr_a",
+  "exit": "exit",
+  "pointer_nodes": ["a", "p", "b", "x", "y"],
+  "objects": ["x", "y"],
+  "constraints": [["addr", "a", "x"], ["copy", "p", "a"], ["addr", "b", "y"]],
+  "instructions": {
+    "addr_a": {"successors": ["copy_p"]},
+    "copy_p": {"successors": ["addr_b"], "scalar_defs": ["addr_a"]},
+    "addr_b": {"successors": ["test"]},
+    "test": {"successors": ["then_write", "else_write"]},
+    "then_write": {"successors": ["noise_write"], "scalar_defs": ["addr_a"], "writes": ["a"]},
+    "else_write": {"successors": ["noise_write"], "scalar_defs": ["copy_p"], "writes": ["p"]},
+    "noise_write": {"successors": ["read"], "scalar_defs": ["addr_b"], "writes": ["b"]},
+    "read": {"successors": ["exit"], "scalar_defs": ["copy_p"], "reads": ["p"]},
+    "exit": {}
+  }
+}

@@ -1,0 +1,12 @@
+.local-deps/
+.zig-cache/
+zig-out/
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.env.*
+*.zip
+.vscode/
+.idea/
+.DS_Store
