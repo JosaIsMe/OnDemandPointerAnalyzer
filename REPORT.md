@@ -47,15 +47,88 @@ python llvm_slicing.py input.ll read_value '%value' b0.5 --threshold 4
 
 `main()` 在创建 `BackwardSlicer` 时传入 `solver.points_to` 和 `solver.pointed_by`。在 [切片器构造函数](slicing.py#L111-L134) 中，这两个方法分别保存为 `self._points_to` 和 `self._pointed_by`，对应图中的两个查询方向。
 
-### 3.2 从函数预处理到后向切片
+### 3.2 分析框架：后向切片与可达写入
 
-前端给指令编号，记录每条指令的后继、操作数定义和读写地址。对于 `phi`，还记录各输入边对应的前驱终结指令，以追踪选择输入值的分支。切片器根据控制流图计算后支配关系，建立从指令到控制分支的索引。
+给定函数和目标指令 `c`，工具执行两层搜索。外层 `Slice` 沿依赖关系寻找影响 `c` 的指令。内层 `ReachingWrites` 从一次内存读取出发，沿控制流图（CFG）反向寻找可能提供这次读取值的写入。内层返回的写入作为直接依赖，交给外层继续展开。
 
-指针求解器将取址、复制、间接读取和间接写入四类约束建成索引。切片器另外记录每个地址对应的写入指令，并标记哪些位置之前可能有写入。前者用于按地址查找候选，后者让回溯可以跳过没有写入的函数前缀。
+**预处理**　每个函数建立一次下列索引，供所有切片目标共享。指针求解器同时索引取址、复制、间接读取和间接写入四类约束，等收到查询后再传播指针关系。
 
-切片器将目标放入工作队列。每次取出一条尚未处理的指令，先将它加入切片，再查找操作数的定义和控制该指令执行的分支。若指令读取内存，还要沿控制流图向前驱搜索可能提供该值的写入。所有新发现的依赖都回到工作队列。队列清空时，已选指令构成最终切片。
+| 记号 | 含义 |
+|---|---|
+| `Scalar[i]` | 操作数的 SSA 定义。对 `phi` 还包括各输入边的前驱终结指令 |
+| `Control[i]` | 根据后支配关系计算出的、控制指令 i 是否执行的分支 |
+| `Pred[i]`、`AfterStore` | i 的 CFG 前驱集合，以及从任一写入沿至少一条 CFG 边可达的节点集合 |
+| `Reads[i]`、`Writes[i]` | i 读取、写入的地址操作数集合 |
+| `Stores[b]` | 以 b 为写地址的指令集合 |
 
-找到一条相关写入后，切片器会继续追踪写入值、地址和分支条件的来源。同一函数的多个目标各自维护已选集合，共享已经求出的直接依赖和指针查询结果。
+#### 算法 1　Slice：从目标指令展开依赖
+
+输入为目标指令 `c` 和切换阈值 `k`（默认 4）。输出为包含 `c` 且对直接依赖封闭的最小指令集合 `S`。以下合并展示 [slice 和 dependencies](slicing.py#L136-L155) 的逻辑。
+
+```text
+Slice(c, k):
+    S ← ∅
+    work ← [c]
+    while work 非空:
+        i ← pop(work)
+        if i ∈ S: continue
+        S ← S ∪ {i}
+
+        if i 不在依赖缓存中:
+            D ← Scalar[i] ∪ Control[i]
+            for r in Reads[i]:
+                D ← D ∪ ReachingWrites(i, r, k)
+            缓存[i] ← D
+        将 缓存[i] − S 加入 work
+    return S
+```
+
+只有读取内存的指令才会触发内层搜索。找到写入后，外层继续追踪这条写入的地址、写入值和控制条件。每个目标单独维护 `S` 和 `work`，同一次运行的多个目标共享直接依赖缓存和指针查询结果。
+
+#### 算法 2　ReachingWrites：为一次读取寻找可达写入
+
+输入为读取指令 `i`、读地址 `r` 和阈值 `k`。输出 `W` 是对这次读取有贡献的候选写入集合。`Pt(r)` 返回 r 可能指向的对象，`Rev(o)` 返回可能指向对象 o 的指针。两者分别对应 [points_to 和 pointed_by](points_to.py#L76-L84)。
+
+```text
+ReachingWrites(i, r, k):
+    todo ← copy(Pred[i])
+    visited, W, pending, addresses ← ∅, ∅, ∅, ∅
+    targets, candidates ← 未查询, 未建立
+
+    while todo 非空:
+        w ← pop(todo)
+        if w ∈ visited: continue
+        visited ← visited ∪ {w}
+
+        if w 确定完整覆写 i 读取的位置:
+            W ← W ∪ {w}
+            if candidates 已建立且 candidates ⊆ W: break
+            continue
+        if w ∈ AfterStore: 将 Pred[w] 加入 todo
+        if Writes[w] = ∅: continue
+
+        if targets 未查询:
+            targets ← Pt(r)
+            if targets = ∅: return W
+        pending ← pending ∪ {w}
+        if candidates 未建立:
+            addresses ← addresses ∪ Writes[w]
+            if |addresses| ≤ k: continue
+            candidates ← ⋃ { Stores[b] | o ∈ targets, b ∈ Rev(o) }
+
+        W ← W ∪ (pending ∩ candidates)
+        pending ← ∅
+        if candidates ⊆ W: break
+
+    for w in pending:
+        if 存在 b ∈ Writes[w] 使 Pt(b) ∩ targets ≠ ∅:
+            W ← W ∪ {w}
+    return W
+```
+
+这里的 `visited` 只对当前读取有效。同一条写入可能影响多个读取点，因此每次调用都要重新判断可达性。确定完整覆写时，算法先把写入加入 `W`，再跳过扩展前驱的步骤，保留 `todo` 中的其他路径。
+
+`pending` 保存已遇到但尚未判定的写入，`addresses` 只统计不同写地址。若回溯结束时仍有暂存写入，就调用 [\_check_addresses](slicing.py#L208-L212) 逐个检查。若中途超过阈值，算法通过 [\_object_stores](slicing.py#L214-L219) 得到候选集合，先筛选全部暂存写入，再用同一集合筛选后续写入。[源码](slicing.py#L157-L206) 会从候选集合中移除已找到的写入，集合为空就可停止搜索，对应伪代码中的 `candidates ⊆ W`。
 
 ### 3.3 写入多、对象共享范围大时，如何查找相关写入
 
