@@ -61,11 +61,11 @@
     <text class="note" x="463" y="158">确定完整覆写</text>
     <text class="note" x="694" y="158">需要判断别名</text>
     <rect class="box" x="415" y="188" width="208" height="85" rx="9"/>
-    <text class="fn" x="519" y="216">Strong</text>
+    <text class="head" x="519" y="216">覆写截断</text>
     <text x="519" y="238">保留当前写入</text>
     <text x="519" y="258">仅截断这条路径</text>
     <rect class="box" x="645" y="188" width="208" height="85" rx="9"/>
-    <text class="fn" x="749" y="216">Hybrid</text>
+    <text class="head" x="749" y="216">选择查询方向</text>
     <text x="749" y="238">查询读地址的指向集合</text>
     <text x="749" y="258">统计不同写地址数 n</text>
     <path class="line" d="M749 273V310H519V360"/>
