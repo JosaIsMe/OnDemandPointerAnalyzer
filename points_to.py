@@ -3,8 +3,7 @@
 from collections import defaultdict, deque
 from dataclasses import dataclass
 from functools import partial
-from types import MappingProxyType
-from typing import Callable, Literal, Mapping
+from typing import Callable, Literal
 
 
 Operation = Literal["addr", "copy", "load", "store"]
@@ -29,82 +28,6 @@ class Program:
                 raise ValueError(f"Undeclared node in {(op, left, right)}")
             if op == "addr" and right not in self.objects:
                 raise ValueError(f"Address target is not an object: {right}")
-
-
-def solve_eager(program: Program) -> Mapping[str, frozenset[str]]:
-    """Independent exhaustive fixed point for checking demand answers."""
-    points = {node: set() for node in program.nodes}
-    changed = True
-    while changed:
-        changed = False
-        for op, left, right in program.constraints:
-            if op == "addr":
-                transfers = [(left, {right})]
-            elif op == "copy":
-                transfers = [(left, points[right])]
-            elif op == "load":
-                transfers = [(left, points[obj]) for obj in points[right]]
-            else:
-                transfers = [(obj, points[right]) for obj in points[left]]
-
-            for target, values in transfers:
-                before = len(points[target])
-                points[target].update(values)
-                changed |= len(points[target]) != before
-
-    return MappingProxyType({node: frozenset(values) for node, values in points.items()})
-
-
-class EagerPointsTo:
-    """Exhaustive Andersen analysis with a worklist of new facts."""
-
-    def __init__(self, program: Program):
-        points = {node: set() for node in program.nodes}
-        copies = defaultdict(set)
-        loads = defaultdict(list)
-        stores = defaultdict(list)
-        seeds = []
-        work = deque()
-        for op, left, right in program.constraints:
-            if op == "addr":
-                seeds.append((left, right))
-            elif op == "copy":
-                copies[right].add(left)
-            elif op == "load":
-                loads[right].append(left)
-            else:
-                stores[left].append(right)
-
-        def emit(node, obj):
-            if obj not in points[node]:
-                points[node].add(obj)
-                work.append((node, obj))
-
-        def connect(source, target):
-            if target not in copies[source]:
-                copies[source].add(target)
-                for obj in points[source]:
-                    emit(target, obj)
-
-        for node, obj in seeds:
-            emit(node, obj)
-        while work:
-            node, obj = work.popleft()
-            for target in copies.get(node, ()):
-                emit(target, obj)
-            for target in loads.get(node, ()):
-                connect(obj, target)
-            for source in stores.get(node, ()):
-                connect(source, obj)
-
-        self._points = {node: frozenset(values) for node, values in points.items()}
-
-    @property
-    def fact_count(self) -> int:
-        return sum(map(len, self._points.values()))
-
-    def points_to(self, pointer: str) -> frozenset[str]:
-        return self._points[pointer]
 
 
 class DemandPointsTo:
@@ -132,18 +55,9 @@ class DemandPointsTo:
                 self._load_users[right].append(left)
 
         self._answers: dict[Query, set[str]] = {}
-        self.activated: set[Constraint] = set()
         self._completed: dict[Query, frozenset[str]] = {}
         self._listeners: dict[Query, list[Callable[[str], None]]] = defaultdict(list)
         self._work = deque()
-
-    @property
-    def expanded_queries(self) -> int:
-        return len(self._completed)
-
-    @property
-    def table_entries(self) -> int:
-        return sum(map(len, self._completed.values()))
 
     @property
     def fact_count(self) -> int:
@@ -168,9 +82,6 @@ class DemandPointsTo:
         if obj not in self.program.objects:
             raise KeyError(obj)
         return self._solve(("rev", obj))
-
-    def may_alias(self, left: str, right: str) -> bool:
-        return not self.points_to(left).isdisjoint(self.points_to(right))
 
     def _solve(self, query: Query) -> frozenset[str]:
         if query not in self._completed:
@@ -211,7 +122,6 @@ class DemandPointsTo:
         emit = partial(self._emit, query)
         if direction == "pt":
             for op, source in self._incoming.get(node, ()):
-                self.activated.add((op, node, source))
                 if op == "addr":
                     emit(source)
                 elif op == "copy":
@@ -222,7 +132,6 @@ class DemandPointsTo:
                 self._watch(("rev", node), partial(self._read_store_values, emit))
         else:
             for pointer in self._address_users.get(node, ()):
-                self.activated.add(("addr", pointer, node))
                 emit(pointer)
             self._watch(query, partial(self._follow_reverse, emit))
 
@@ -231,20 +140,16 @@ class DemandPointsTo:
 
     def _read_store_values(self, emit: Callable[[str], None], base: str):
         for value in self._stores_by_base.get(base, ()):
-            self.activated.add(("store", base, value))
             self._watch(("pt", value), emit)
 
     def _follow_reverse(self, emit: Callable[[str], None], pointer: str):
         for target in self._copy_users.get(pointer, ()):
-            self.activated.add(("copy", target, pointer))
             emit(target)
         for base in self._stores_by_value.get(pointer, ()):
-            self.activated.add(("store", base, pointer))
             self._watch(("pt", base), emit)
         if pointer in self.program.objects and self._load_users:
             self._watch(("rev", pointer), partial(self._emit_load_targets, emit))
 
     def _emit_load_targets(self, emit: Callable[[str], None], base: str):
         for target in self._load_users.get(base, ()):
-            self.activated.add(("load", target, base))
             emit(target)

@@ -1,42 +1,52 @@
 # OnDemandPointerAnalyzer
 
-单过程 LLVM IR 静态后向切片原型。切片器遇到内存读取时，沿控制流图回溯写入，按需查询 Andersen 指针关系。Hybrid 统计不同写地址，默认在遇到第 5 个地址时切换到对象反查。
+对单个 LLVM IR 函数执行 Hybrid Strong 静态后向切片。输入一条或多条目标指令，输出每条目标对应的指令集合。默认启用按需双向指针查询和路径局部的完整覆写截断。
 
-[实验报告](REPORT.md) · [10 分钟讲稿](PRESENTATION.md) · [结账示例](checkout.c) · [算法讨论](MENTAL-MODEL.md)
+## 安装
 
-## 从一个问题开始
+以下命令在 Python 3.14.3 和 llvmlite 0.46.0 上验证。
 
-打开 demand-slicing.html 可以离线交互演示。要看实际 LLVM 分析，在本目录运行 python -B demo.py。
-
-先问 result 读到的数从哪里来。看 benchmarks/slicing-example.ll 的最后几行，result 从 q 读取。沿两条分支往回看，a 和 p 都指向 x，所以两次写入 1、2 都要保留。写入 9 的目标是独立的 y，可以排除。flag 决定执行哪次写入，也要保留。分析器会保留用于找到地址的指令。
-
-切片回答哪些指令可能影响结果。指针分析帮我们判断两个地址是否可能指向同一块内存。按需算法在倒查遇到这类问题时才求解相关指针关系，算过的答案可以复用。仍需先读取整个函数并建立索引。
+```sh
+git clone https://github.com/JosaIsMe/OnDemandPointerAnalyzer.git
+cd OnDemandPointerAnalyzer
+python -m pip install -r requirements-llvm.txt
+python llvm_slicing.py --help
+```
 
 ## 运行
 
-克隆后在项目目录运行以下命令（验证环境为 Python 3.14.3）。完整 LLVM 测试需要安装 llvmlite。
+准备文本格式的 LLVM IR 文件。以下最小输入可保存为 `input.ll`。
 
-    python -m pip install -r requirements-llvm.txt
-    python -B demo.py
-    python -B -m unittest
+```llvm
+define i32 @read_value() {
+entry:
+  %x = alloca i32
+  store i32 1, ptr %x
+  store i32 2, ptr %x
+  %value = load i32, ptr %x
+  ret i32 %value
+}
+```
 
-结账程序使用手工构造的 C 行级模型，输出每一步的 JSON 记录并与全量基线核对。无需 LLVM 依赖。
+在 PowerShell 或 Bash 中运行以下命令。
 
-    python -B checkout_trace.py
+```sh
+python llvm_slicing.py input.ll read_value '%value'
+python llvm_slicing.py input.ll read_value '%value' b0.5 --threshold 4
+```
 
-若本地另有 .local-deps 目录，使用其中的依赖执行测试时可以在 PowerShell 当前窗口执行以下命令。
+- 第一个参数是文件路径，第二个参数是函数名，省略 `@`。
+- 后续参数为一个或多个切片目标。命名指令可用 `%value`。无名指令或没有返回值的指令用 `b块号.指令号`，基本块按出现顺序从 0 开始，块内指令从 1 开始。上例的 `b0.5` 是 `ret`。
+- `--threshold` 为非负整数，默认 4。回溯时遇到的不同候选写入地址数超过该值，就切换到按对象反查。
 
-    $env:PYTHONPATH="$PWD\.local-deps"
-    python -B -m unittest
+## 读取结果
 
-## 代码入口
+程序将 JSON 写到标准输出。第一条命令的 `slices["%value"]` 应包含 `b0.1`、`b0.3`、`b0.4`。写入 2 完全覆盖了写入 1，因此保留后一次写入。每个切片按原 IR 顺序列出指令 ID 和文本，供检查依赖，不能直接作为可运行的 LLVM 模块。
 
-- llvm_slicing.py 读取支持的 LLVM IR 子集，定位切片目标。
-- slicing.py 计算切片，points_to.py 回答指针问题。
-- benchmarks/ 含输入、实验脚本和结果。已有 stb IR，重新编译才需另备 Zig 0.14.1。
-- REPORT.md 说明实验结果和限制。MENTAL-MODEL.md 用于讨论算法。
+- `unique_pointer_facts` 为去重后的指针与对象配对数。
+- `cfg_visits` 为查找内存写入时访问的控制流节点次数。
+- `cutoffs` 为确认完整覆写并停止回溯当前路径的次数。当前仅识别直接访问入口块同一 alloca 且访问类型相同的情况。
 
-## 数据来源
+一次调用中的多个目标共享缓存，计数为该次调用的合计。如需各目标独立的统计，请分开运行。
 
-- [LLVM 20.1.8 回归测试](https://github.com/llvm/llvm-project/tree/llvmorg-20.1.8/llvm/test) 的选取范围见 benchmarks/fetch_llvm.py，随附 [LLVM 许可](benchmarks/llvm-inputs/LICENSE.TXT)。
-- [stb 固定版本](https://github.com/nothings/stb/tree/21866938dc8288aec83f31bb02e655a0d3847cd7) 的许可随源码保留。对应的 .ll 文件由 benchmarks/compile_stb.py 生成。
+输入限于支持的单函数 IR 子集，包括整数运算、默认地址空间指针、普通 load/store、inbounds GEP、phi、select 和分支。字段合并处理，外部指针参数可能互相别名。不支持函数调用、全局地址、原子或 volatile 访问等。若输入超出范围，程序会报告错误。

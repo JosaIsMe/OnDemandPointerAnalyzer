@@ -1,4 +1,4 @@
-"""Lower a supported LLVM IR function into the shared backward slicer."""
+"""Compute Hybrid Strong backward slices of an LLVM IR function."""
 
 import argparse
 from dataclasses import dataclass
@@ -6,8 +6,8 @@ import json
 from pathlib import Path
 import re
 
-from points_to import DemandPointsTo, EagerPointsTo, Program
-from slicing import BackwardSlicer, FullRD, Instruction, SliceGraph
+from points_to import DemandPointsTo, Program
+from slicing import BackwardSlicer, Instruction, SliceGraph
 
 
 SCALAR_OPS = frozenset("""
@@ -160,34 +160,25 @@ def main():
     parser.add_argument("input", type=Path)
     parser.add_argument("function", help="LLVM function name without @")
     parser.add_argument("criterion", nargs="+", help="e.g. %%value or b2.3")
-    parser.add_argument("--backend", choices=("classical", "lazy-pdg", "demand", "eager", "object", "hybrid"), default="demand")
-    parser.add_argument("--threshold", type=int, default=4)
-    parser.add_argument("--strong", action="store_true", help="Stop at proven full overwrites")
+    parser.add_argument("--threshold", type=int, default=4,
+                        help="Switch to reverse queries above this many distinct write addresses (default: 4)")
     args = parser.parse_args()
     try:
         lowered = lower_llvm(args.input.read_text(encoding="utf-8"), args.function)
-        full_rd = args.backend in ("classical", "lazy-pdg")
-        if full_rd and args.strong:
-            parser.error("Full RD uses weak updates. Use eager for strong updates.")
-        backend = EagerPointsTo if full_rd or args.backend == "eager" else DemandPointsTo
-        solver = backend(lowered.pointers)
-        reverse = solver.pointed_by if args.backend in ("object", "hybrid") else None
-        if full_rd:
-            slicer = FullRD(lowered.graph, solver.points_to, full_pdg=args.backend == "classical")
-        else:
-            slicer = BackwardSlicer(lowered.graph, solver.points_to, pointed_by=reverse,
-                                    strong=args.strong, hybrid=args.backend == "hybrid", threshold=args.threshold)
+        solver = DemandPointsTo(lowered.pointers)
+        slicer = BackwardSlicer(lowered.graph, solver.points_to,
+                                pointed_by=solver.pointed_by, threshold=args.threshold)
         slices = {}
         for criterion in args.criterion:
             selected = slicer.slice(lowered.criterion(criterion))
             slices[criterion] = [
                 {"id": node, "ir": code} for node, code in lowered.ir.items() if node in selected
             ]
-    except (KeyError, OSError, RuntimeError, ValueError) as error:
+    except (KeyError, NameError, OSError, RuntimeError, ValueError) as error:
         parser.error(str(error))
     print(json.dumps({
-        "backend": args.backend, "function": args.function, "slices": slices,
-        "unique_pointer_facts": solver.fact_count, "strong": args.strong,
+        "backend": "hybrid", "function": args.function, "slices": slices,
+        "unique_pointer_facts": solver.fact_count, "strong": True,
         "cfg_visits": slicer.cfg_visits, "cutoffs": slicer.cutoffs,
     }, ensure_ascii=False, indent=2))
 
