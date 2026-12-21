@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="888" height="792" viewBox="0 0 888 792" role="img" aria-labelledby="title desc">
+  <title id="title">从 LLVM IR 到后向切片</title>
+  <desc id="desc">左侧为输入、工作队列及结果输出。右侧按路径判断完整覆写，根据写地址数量选择正向检查或对象反查。虚线表示调用指针求解器。</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" markerWidth="7" markerHeight="7" refX="9" refY="5" orient="auto"><path fill="#475b73" d="M0 0L10 5L0 10Z"/></marker>
+    <marker id="b" viewBox="0 0 10 10" markerWidth="7" markerHeight="7" refX="9" refY="5" orient="auto"><path fill="#a36817" d="M0 0L10 5L0 10Z"/></marker>
+    <style>
+      text{font-family:"Microsoft YaHei","PingFang SC","Noto Sans CJK SC",Arial,sans-serif;font-size:14px;text-anchor:middle;fill:#31455d}
+      .fn{font-family:Consolas,"Liberation Mono",monospace;font-size:14px;font-weight:600;fill:#132f50}
+      .head{font-size:15px;font-weight:600;fill:#274c76}
+      .note{font-size:13px;fill:#41566c}
+      .box{fill:#f6f9fc;stroke:#90a6bf;stroke-width:1.3}
+      .blue{fill:#eaf3ff;stroke:#6492c5;stroke-width:1.3}
+      .warm{fill:#fff5e3;stroke:#d39742;stroke-width:1.3}
+      .line,.query{fill:none;stroke-width:1.6;stroke-linejoin:round}
+      .line{stroke:#475b73;marker-end:url(#a)}
+      .query{stroke:#a36817;stroke-dasharray:6 5;marker-end:url(#b)}
+    </style>
+  </defs>
+  <rect width="888" height="792" rx="12" fill="#fff"/>
+  <text class="head" x="195" y="31">输入与切片队列</text>
+  <text class="head" x="634" y="31">内存依赖与指针查询</text>
+  <g>
+    <rect class="blue" x="64" y="50" width="262" height="70" rx="9"/>
+    <text class="fn" x="195" y="79">main()</text>
+    <text x="195" y="102">读取 IR、函数名和切片目标</text>
+    <path class="line" d="M195 120V152"/>
+    <rect class="blue" x="64" y="153" width="262" height="90" rx="9"/>
+    <text class="fn" x="195" y="180">lower_llvm()</text>
+    <text class="fn" x="195" y="201">_lower_function()</text>
+    <text x="195" y="226">构建 SliceGraph 和指针约束</text>
+    <path class="line" d="M195 243V278"/>
+    <rect class="box" x="64" y="279" width="262" height="74" rx="9"/>
+    <text class="fn" x="195" y="310">BackwardSlicer.slice()</text>
+    <text x="195" y="334">检查工作队列</text>
+    <path class="line" d="M195 353V403"/>
+    <text class="note" x="259" y="383">取出未处理指令</text>
+    <rect class="box" x="64" y="404" width="262" height="74" rx="9"/>
+    <text class="fn" x="195" y="435">dependencies()</text>
+    <text x="195" y="459">收集标量依赖和控制依赖</text>
+    <path class="line" d="M195 478V539"/>
+    <text class="note" x="250" y="513">无内存读取</text>
+    <rect class="box" x="64" y="540" width="262" height="72" rx="9"/>
+    <text class="fn" x="195" y="570">work.extend(...)</text>
+    <text x="195" y="594">合并依赖，将未处理指令入队</text>
+    <path class="line" d="M64 576H42V333H63"/>
+    <path class="line" d="M64 299H18V736H63"/>
+    <text class="note" x="66" y="679">队列为空</text>
+    <rect class="blue" x="64" y="701" width="262" height="70" rx="9"/>
+    <text class="fn" x="195" y="730">main()</text>
+    <text x="195" y="754">按原指令顺序输出 JSON</text>
+  </g>
+  <g>
+    <path class="line" d="M326 441H365V85H414"/>
+    <text class="note" x="348" y="291" transform="rotate(-90 348 291)">存在内存读取</text>
+    <rect class="box" x="415" y="50" width="438" height="70" rx="9"/>
+    <text class="fn" x="634" y="79">_reaching_writes()</text>
+    <text x="634" y="102">沿 CFG 前驱回溯，逐条检查写入</text>
+    <path class="line" d="M519 120V187"/>
+    <path class="line" d="M749 120V187"/>
+    <text class="note" x="463" y="158">确定完整覆写</text>
+    <text class="note" x="694" y="158">需要判断别名</text>
+    <rect class="box" x="415" y="188" width="208" height="85" rx="9"/>
+    <text class="fn" x="519" y="216">Strong</text>
+    <text x="519" y="238">保留当前写入</text>
+    <text x="519" y="258">仅截断这条路径</text>
+    <rect class="box" x="645" y="188" width="208" height="85" rx="9"/>
+    <text class="fn" x="749" y="216">Hybrid</text>
+    <text x="749" y="238">查询读地址的指向集合</text>
+    <text x="749" y="258">统计不同写地址数 n</text>
+    <path class="line" d="M749 273V310H519V360"/>
+    <path class="line" d="M749 310V360"/>
+    <text class="note" x="584" y="340">结束时 n ≤ k</text>
+    <text class="note" x="797" y="340">n &gt; k</text>
+    <rect class="box" x="415" y="361" width="208" height="80" rx="9"/>
+    <text class="fn" x="519" y="394">_check_addresses()</text>
+    <text x="519" y="419">逐个比较读写对象集合</text>
+    <rect class="box" x="645" y="361" width="208" height="80" rx="9"/>
+    <text class="fn" x="749" y="394">_object_stores()</text>
+    <text x="749" y="419">反查对象，筛选候选写入</text>
+    <path class="line" d="M415 228H393V498H477"/>
+    <path class="line" d="M600 441V470"/>
+    <path class="line" d="M670 441V470"/>
+    <rect class="box" x="478" y="471" width="312" height="54" rx="9"/>
+    <text x="634" y="503">汇总各路径上可达的相关写入</text>
+    <path class="line" d="M634 525V576H327"/>
+    <text class="note" x="488" y="564">返回内存依赖</text>
+    <path class="query" d="M436 441V492 M436 504V570 M436 582V624"/>
+    <path class="query" d="M832 441V624"/>
+    <path class="query" d="M853 90H871V587H839 M825 587H545V624"/>
+    <text class="note" x="478" y="610">写地址</text>
+    <text class="note" x="586" y="610">读地址</text>
+    <text class="note" x="786" y="571">目标对象</text>
+    <rect class="warm" x="415" y="625" width="208" height="56" rx="9"/>
+    <text class="fn" x="519" y="658">points_to()</text>
+    <rect class="warm" x="645" y="625" width="208" height="56" rx="9"/>
+    <text class="fn" x="749" y="658">pointed_by()</text>
+    <path class="query" d="M519 681V706"/>
+    <path class="query" d="M749 681V706"/>
+    <rect class="warm" x="415" y="707" width="438" height="64" rx="9"/>
+    <text class="fn" x="634" y="734">DemandPointsTo._solve()</text>
+    <text x="634" y="756">复用缓存，或处理新事实直到队列清空</text>
+  </g>
+</svg>

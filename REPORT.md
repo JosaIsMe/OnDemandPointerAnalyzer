@@ -33,33 +33,7 @@ python llvm_slicing.py input.ll read_value '%value' b0.5 --threshold 4
 
 **图 1　从 LLVM IR 到后向切片**　实线表示分析流程，虚线表示按需调用指针求解器。图中的函数名与源码一致。
 
-```mermaid
-flowchart TD
-    A["main() · 读取文件、函数名和切片目标"] --> B["lower_llvm() → _lower_function()<br/>解析 IR，构建 SliceGraph 和指针约束"]
-    B --> C["BackwardSlicer.slice()<br/>从目标开始处理工作队列"]
-    C -->|队列为空| Z["main() · 输出 JSON"]
-    C -->|取出未处理指令| D["dependencies()<br/>收集标量依赖与控制依赖"]
-    D -->|无内存读取| J["合并依赖，将未处理指令加入队列"]
-    D -->|有内存读取| E["_reaching_writes()<br/>沿 CFG 前驱回溯写入"]
-    E -->|确定完整覆写| S["保留写入，仅截断当前路径"]
-    E -->|需判断别名| T{"不同写地址数<br/>超过阈值 k？"}
-    T -->|回溯结束仍未超过| F["_check_addresses()<br/>逐个检查读写对象的交集"]
-    T -->|超过| G["_object_stores()<br/>按对象反查，筛选可达写入"]
-    E -. 读地址 .-> P["DemandPointsTo.points_to()"]
-    F -. 写地址 .-> P
-    G -. 读取目标对象 .-> R["DemandPointsTo.pointed_by()"]
-    P -.-> Q["_solve() · 查询缓存或求解至不动点"]
-    R -.-> Q
-    S --> M["汇总各路径上的相关写入"]
-    F --> M
-    G --> M
-    M --> J
-    J --> C
-    classDef front fill:#e8f0fe,stroke:#4975a8,color:#16375b
-    classDef solver fill:#fff2d9,stroke:#b68232,color:#593909
-    class A,B,Z front
-    class P,R,Q solver
-```
+![图 1　从 LLVM IR 到后向切片的函数调用与分析流程](analysis-flow.svg)
 
 沿实线看，`slice()` 每次取出一条指令，`dependencies()` 返回它的直接依赖。遇到内存读取时，`_reaching_writes()` 先检查能否截断当前路径。其余路径按需查询读地址指向的对象，再选择正向检查或反查。虚线上的查询结果返回调用处，只有筛选出的相关写入才作为内存依赖进入切片队列。
 
